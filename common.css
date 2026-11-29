@@ -101,6 +101,7 @@ button:disabled{opacity:.5}
 .pin a.kofi img{height:28px!important;width:auto;display:block}
 
 /* small ad box (ads.js fills it; stays hidden with no ad) */
-.ad{max-height:120px;overflow:hidden;border-radius:12px;background:rgba(0,0,0,.12);text-align:center}
+.ad{max-height:120px;overflow:hidden;border-radius:12px;text-align:center}
+.ad:has(ins[data-ad-status="filled"]){background:rgba(0,0,0,.12)}
 .ad ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 .ad:has(ins[data-ad-status="unfilled"]){display:none}
