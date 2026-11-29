@@ -1,5 +1,16 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9e2219">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="برّا السالفة">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e2219'/%3E%3Crect x='17' y='9' width='30' height='46' rx='6' fill='%2316100c' stroke='%23fff7ea' stroke-width='4'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23f5b301' font-family='sans-serif' font-weight='700'%3E%3F%3C/text%3E%3C/svg%3E">
 <title>مين برّا السالفة</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -11,10 +22,15 @@
    LAYOUT one column, card centred, actions pinned below; same on phone and laptop */
 :root{color-scheme:dark;--bg:#9e2219;--bg2:#7d1912;--ink:#fff7ea;--card:#fff7ea;--cink:#1b1410;--sun:#f5b301;--blk:#16100c;--mut:#f3d9c4;--ok:#3fbf7f}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
-.sadu{height:26px;background:conic-gradient(from 135deg at 50% 0,var(--blk) 90deg,transparent 0) 0 0/26px 13px repeat-x,conic-gradient(from -45deg at 50% 100%,var(--card) 90deg,transparent 0) 0 13px/26px 13px repeat-x,var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
-main{max-width:560px;margin:0 auto;padding-block:20px 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));min-height:calc(100% - 52px);display:flex;flex-direction:column;gap:18px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+#root{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.sadu{flex:none;height:22px;background:conic-gradient(from 135deg at 50% 0,var(--blk) 90deg,transparent 0) 0 100%/22px 11px repeat-x,conic-gradient(from -45deg at 50% 100%,var(--card) 90deg,transparent 0) 0 100%/22px 11px repeat-x,var(--sun);padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
+main{--gut:max(4.5vw,16px);flex:1;width:100%;max-width:560px;margin:0 auto;padding-top:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+button,.card,.chip{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.foot{position:sticky;bottom:0;z-index:5;margin-top:auto;margin-inline:calc(-1*var(--gut));margin-bottom:calc(-20px - env(safe-area-inset-bottom,0px));padding:18px var(--gut) calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 16px)}
+.foot .row{flex-wrap:nowrap}
+.foot .row>button{flex:1 1 0;width:auto;padding-inline:8px}
 h1{font:700 clamp(34px,9vw,50px)/1.1 "Reem Kufi",sans-serif;margin:6px 0 0;letter-spacing:0}
 h2{font:700 26px/1.2 "Reem Kufi",sans-serif;margin:0}
 p{margin:0}
@@ -40,13 +56,13 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .plist li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.18);border-radius:12px;padding:6px;padding-inline-start:14px}
 .plist li span{flex:1;font-weight:700}
 .x{background:transparent;color:var(--mut);min-height:36px;width:36px;padding:0;font-size:20px}
-.stage{flex:1;display:grid;place-items:center;perspective:1200px;min-height:340px}
-.card{width:min(300px,78vw);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1);cursor:pointer}
+.stage{flex:1;display:grid;place-items:center;perspective:1200px;min-height:0;padding-block:4px}
+.card{width:clamp(170px,calc((100dvh - 340px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*.714),min(300px,74vw));aspect-ratio:5/7;-webkit-tap-highlight-color:transparent;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1);cursor:pointer}
 .card.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;box-shadow:0 14px 0 rgba(0,0,0,.25)}
 .back{background:var(--blk);color:var(--card);border:10px solid var(--card)}
 .back::before{content:"";position:absolute;inset:12px;border-radius:10px;background:conic-gradient(from 45deg,var(--bg) 25%,transparent 0 50%,var(--bg) 0 75%,transparent 0) 0 0/34px 34px;opacity:.55}
-.back b{position:relative;font:700 30px/1.2 "Reem Kufi",sans-serif;background:var(--blk);padding:10px 16px;border-radius:12px}
+.back b{position:relative;font:700 clamp(20px,6.5vw,30px)/1.2 "Reem Kufi",sans-serif;white-space:nowrap;background:var(--blk);padding:10px 16px;border-radius:12px}
 .front{background:var(--card);color:var(--cink);transform:rotateY(180deg);gap:10px}
 .front .cat{font-size:15px;font-weight:700;color:var(--bg);background:#f6e2cf;padding:4px 12px;border-radius:99px}
 .front .word{font:700 clamp(34px,10vw,48px)/1.15 "Reem Kufi",sans-serif}
@@ -55,7 +71,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .hand{font:700 clamp(28px,8vw,40px)/1.2 "Reem Kufi",sans-serif;text-align:center}
 .timer{font:700 clamp(64px,22vw,110px)/1 "Reem Kufi",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
 .timer.low{color:var(--sun)}
-.pairs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}
+.pairs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .pairs li{background:rgba(0,0,0,.18);padding:8px 14px;border-radius:12px}
 .pairs b{color:var(--sun)}
 .pairs li.done{opacity:.45}
@@ -65,7 +81,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .steps li{text-align:center;font-size:13px;font-weight:700;color:var(--mut);border-top:5px solid rgba(0,0,0,.25);padding-top:4px}
 .steps li.on{color:var(--sun);border-color:var(--sun)}
 .steps li.ok{border-color:var(--mut)}
-.ask{font:700 clamp(30px,9vw,44px)/1.25 "Reem Kufi",sans-serif;text-align:center;background:var(--card);color:var(--cink);border-radius:18px;padding:20px 12px}
+.ask{font:700 clamp(26px,8vw,42px)/1.3 "Reem Kufi",sans-serif;text-align:center;background:var(--card);color:var(--cink);border-radius:18px;padding:16px 12px;overflow-wrap:anywhere}
 .ask b{color:var(--bg);font-size:1.3em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .grid button{background:var(--card);color:var(--cink);font-size:18px}
@@ -75,24 +91,29 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .seats button{background:var(--card);color:var(--cink);font:700 26px "Reem Kufi",sans-serif;min-height:64px}
 .bigcode{font:700 clamp(40px,13vw,60px)/1 "Reem Kufi",sans-serif;letter-spacing:.1em;text-align:center;direction:ltr;background:var(--card);color:var(--cink);border-radius:16px;padding:14px 8px;user-select:all}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.pill{background:var(--bg2);border-radius:99px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.pill{background:var(--bg2);border-radius:99px;padding:6px 14px;font-weight:700;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.meta .pill.ghost{color:var(--ink)}
 .pill b{color:var(--sun);font-size:19px}
 .score{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .score li{display:grid;grid-template-columns:28px 1fr auto auto;gap:10px;align-items:center;background:rgba(0,0,0,.18);padding:10px 14px;border-radius:12px}
 .score li.first{background:var(--card);color:var(--cink)}
 .score .n{font:700 22px "Reem Kufi",sans-serif;font-variant-numeric:tabular-nums}
 .score .d{color:var(--ok);font-weight:800;white-space:nowrap}
-.banner{background:var(--card);color:var(--cink);border-radius:18px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.banner{background:var(--card);color:var(--cink);border-radius:18px;padding:14px 16px;overflow-wrap:anywhere;text-align:center;display:flex;flex-direction:column;gap:6px}
 .banner h2{color:var(--bg)}
 .warn{color:var(--sun);font-weight:700}
-.foot{display:flex;flex-direction:column;gap:10px}
+.foot{display:flex;flex-direction:column;gap:8px}
 .rules{background:transparent;padding:0}
 .rules summary{cursor:pointer;font-weight:700;color:var(--mut)}
 .rules ol{margin:8px 0 0;padding-inline-start:22px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media(max-height:700px){h1{font-size:34px}h2{font-size:22px}.panel{padding:13px;gap:10px}.big{min-height:54px;font-size:19px}.bigcode{font-size:40px;padding:10px}.steps li{font-size:12px}}
+@media(max-width:360px){body{font-size:16px}.chip{padding:6px 11px}.seg button{font-size:15px}}
 </style>
 
-<div dir="rtl" lang="ar" style="height:100%">
+</head>
+<body>
+<div id="root">
 <div class="sadu"></div>
 <main id="app"></main>
 </div>
@@ -317,32 +338,32 @@ live(){
   if(!S.myName||S.view==="lobby"||!st)return V.lobby();
   const g=dec(S.net.code),d=deal(g,st.round),out=liveOut(g,st),inGame=st.ids.includes(S.myId),me=id=>esc(nm(id))+(id===S.myId?" (أنت)":"");
   const top=`<div class="meta"><span class="pill">الجولة <b>${st.round}</b></span><button class="pill ghost sm" id="editname" style="border:0">${esc(S.myName)} · تعديل</button></div>${stepBar(st.step)}${msg?`<p class="warn">${esc(msg)}</p>`:""}`;
-  if(S.peek&&st.step===1&&inGame)return top+card(true,d.cat,d.word,out===S.myId)+`<button class="big" id="lunpeek">خبّها، رجوع للأسئلة</button>`;
+  if(S.peek&&st.step===1&&inGame)return top+card(true,d.cat,d.word,out===S.myId)+`<div class="foot"><button class="big" id="lunpeek">خبّها، رجوع للأسئلة</button></div>`;
   if(st.step===0){
-    if(!inGame)return top+`<div class="banner"><h2>الجولة بدأت قبل ما تدخل</h2><p>تفرّج هالجولة، وتدخل معهم الجولة الجاية.</p></div><button class="ghost" id="toask">الكل شاف بطاقته؟ نبدأ الأسئلة</button>`;
+    if(!inGame)return top+`<div class="banner"><h2>الجولة بدأت قبل ما تدخل</h2><p>تفرّج هالجولة، وتدخل معهم الجولة الجاية.</p></div><div class="foot"><button class="ghost" id="toask">الكل شاف بطاقته؟ نبدأ الأسئلة</button></div>`;
     return top+card(S.flipL,d.cat,d.word,out===S.myId)+`<p class="sub" style="text-align:center">${S.flipL?"اضغط على البطاقة عشان تخفيها":`الفئة: <b>${esc(d.cat)}</b> · شوف بطاقتك لحالك وخبّها`}</p>
-    <button class="big" id="toask">الكل شاف بطاقته؟ نبدأ الأسئلة</button>`;
+    <div class="foot"><button class="big" id="toask">الكل شاف بطاقته؟ نبدأ الأسئلة</button></div>`;
   }
   if(st.step===1){
     const q=qOrder(g,st.round,st.qc,st.ids.length).map(p=>[st.ids[p[0]-1],st.ids[p[1]-1]]),i=Math.min(st.qi||0,q.length),done=i>=q.length;
     return top+(done?`<div class="ask">خلصت الأسئلة!<br><span style="font-size:.6em">كل واحد سأل وانسأل</span></div>`
     :`<p class="sub" style="text-align:center">سؤال ${i+1} من ${q.length}${st.qc?" · الدورة "+(st.qc+1):""} · الفئة: <b>${esc(d.cat)}</b></p><div class="ask"><b>${me(q[i][0])}</b><br>يسأل <b>${me(q[i][1])}</b></div>`)+
     `<ul class="pairs">${q.map((p,k)=>`<li class="${k<i?"done":k===i?"now":""}"><b>${me(p[0])}</b> يسأل <b>${me(p[1])}</b></li>`).join("")}</ul>
-    <div class="foot">${done?`<button class="big" id="lvote">نروح للتصويت</button><button class="ghost" id="lagain">دورة أسئلة ثانية</button>`
-    :`<button class="big" id="lqnext">${i+1<q.length?"السؤال اللي بعده":"آخر سؤال، خلصنا"}</button><button class="ghost sm" id="lvote">نروح للتصويت مباشرة</button>`}
-    <div class="row">${i>0?`<button class="ghost sm" id="lqback" style="flex:1">السؤال السابق</button>`:""}<button class="ghost sm" id="lcard" style="flex:1">شوف بطاقتي</button></div></div>`;
+    <div class="foot">${done?`<button class="big" id="lvote">نروح للتصويت</button><div class="row"><button class="ghost sm" id="lagain">دورة أسئلة ثانية</button><button class="ghost sm" id="lcard">شوف بطاقتي</button></div>`
+    :`<button class="big" id="lqnext">${i+1<q.length?"السؤال اللي بعده":"آخر سؤال، خلصنا"}</button>
+    <div class="row">${i>0?`<button class="ghost sm" id="lqback">السابق</button>`:""}<button class="ghost sm" id="lcard">شوف بطاقتي</button><button class="ghost sm" id="lvote">للتصويت</button></div>`}</div>`;
   }
   if(st.step===2)return top+`<header><h2>التصويت</h2><p class="sub">على العدّ ثلاثة كل واحد يأشّر على اللي يشك فيه، واللي ياخذ أكثر أصوات اضغطوا اسمه.</p></header>
     <div class="grid">${st.ids.map(id=>`<button data-lacc="${esc(id)}">${me(id)}</button>`).join("")}</div>
-    <div class="foot"><button class="ghost" id="lagain">تعادل؟ دورة أسئلة ثانية</button><button class="ghost sm" id="lback1">رجوع للأسئلة</button></div>`;
+    <div class="foot"><div class="row"><button class="ghost sm" id="lback1">رجوع للأسئلة</button><button class="ghost sm" id="lagain">تعادل؟ أسئلة ثانية</button></div></div>`;
   const caught=st.acc===out;
-  const word=`<div class="banner"><p>الكلمة كانت</p><h2>${esc(d.word)}</h2><p>${esc(d.cat)}</p></div>`;
-  return top+`<div class="banner"><p>اتّهمتوا</p><h2>${me(st.acc)}</h2></div>`+
-  (st.rv===0?`<button class="big" id="lrv">اكشف مين برّا السالفة</button><button class="ghost sm" id="lvote">رجوع للتصويت</button>`
-  :`<div class="banner"><p>اللي كان برّا السالفة</p><h2 style="font-size:40px">${me(out)}</h2><p><b>${caught?"صدتوه!":"غلط! هرب منكم وياخذ +٣"}</b></p></div>`+
-  (st.rv===1?`<section class="panel"><h2>فرصة أخيرة لـ ${me(out)}</h2><p class="sub">يقول الكلمة بصوت عالي، وبعدين اضغطوا وش صار:</p>
-  <div class="row"><button class="big" data-lg="1" style="flex:1;width:auto">عرفها (+٢)</button><button class="big ghost" data-lg="0" style="flex:1;width:auto;color:var(--ink)">ما عرفها</button></div></section>`
-  :word+(caught?`<p style="text-align:center"><b>${st.guessed?"وعرف الكلمة!":"وما عرف الكلمة"}</b></p>`:"")+V.lboard(st)+`<button class="big" id="lnext">الجولة التالية</button>`));
+  const word=`<div class="banner"><p>الكلمة كانت <b style="font:700 26px 'Reem Kufi',sans-serif;color:var(--bg)">${esc(d.word)}</b></p>${caught?`<p><b>${st.guessed?"وعرفها!":"وما عرفها"}</b></p>`:""}</div>`;
+  return top+(st.rv===0?`<div class="banner"><p>اتّهمتوا</p><h2>${me(st.acc)}</h2></div>`:"")+
+  (st.rv===0?`<div class="foot"><button class="big" id="lrv">اكشف مين برّا السالفة</button><button class="ghost sm" id="lvote">رجوع للتصويت</button></div>`
+  :`<div class="banner"><p>اللي كان برّا السالفة</p><h2 style="font-size:clamp(28px,9vw,40px)">${me(out)}</h2><p><b>${caught?"صدتوه!":`غلط! اتّهمتوا ${me(st.acc)}، وهو هرب وياخذ +٣`}</b></p></div>`+
+  (st.rv===1?`<section class="panel"><h2>فرصة أخيرة لـ ${me(out)}</h2><p class="sub">يقول الكلمة بصوت عالي، وبعدين اضغطوا وش صار:</p></section>
+  <div class="foot"><div class="row"><button class="big" data-lg="1">عرفها (+٢)</button><button class="big ghost" data-lg="0" style="color:var(--ink)">ما عرفها</button></div></div>`
+  :word+V.lboard(st)+`<div class="foot"><button class="big" id="lnext">الجولة التالية</button></div>`));
 },
 lboard(st){
   const ids=[...new Set([...roster(),...Object.keys(st.scores||{})])].sort((a,b)=>((st.scores||{})[b]||0)-((st.scores||{})[a]||0));
@@ -472,6 +493,11 @@ app.addEventListener("click",e=>{
   else if(ds.g&&!r.guess){r.guess=ds.g;app.querySelectorAll("[data-g]").forEach(x=>{x.classList.add(x.dataset.g===r.word?"right":"wrong")});setTimeout(finish,1400)}
   else if(b.id==="fin")finish();
 });
+/* keep the screen awake while playing, and a small buzz when a card flips */
+let wake=null;
+const keepAwake=()=>{try{if(!wake&&navigator.wakeLock&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(l=>{wake=l;l.addEventListener("release",()=>{wake=null})}).catch(()=>{})}catch(e){}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S&&S.screen!=="setup")keepAwake()});
+document.addEventListener("click",e=>{keepAwake();if(e.target.closest("#card"))try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}},true);
 function startNet(c){S.net={code:c,seat:0,round:1,flipped:false};S.view=null;S.flipL=false;go("conn");connect()}
 app.addEventListener("focusout",e=>{if(e.target.id==="myname"&&pend){pend=false;setTimeout(()=>{if(S.screen==="live"&&document.activeElement?.id!=="myname")render()},150)}});
 app.addEventListener("keydown",e=>{if(e.target.id==="card"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click()}});
@@ -485,3 +511,5 @@ window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
+</body>
+</html>
