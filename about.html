@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#9e2219">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e2219'/%3E%3Crect x='12' y='26' width='40' height='30' rx='4' fill='%23fff7ea'/%3E%3Crect x='28' y='26' width='8' height='30' fill='%23f5b301'/%3E%3C/svg%3E">
-<title>عن الهدية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e2219'/%3E%3Cpath d='M32 8 L46 30 H39 L50 48 H14 L25 30 H18 Z' fill='%23fff7ea'/%3E%3Crect x='29' y='48' width='6' height='8' fill='%23f5b301'/%3E%3C/svg%3E">
+<title>ذكرى شو لو ٢٠٢٦</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css">
 <style>
+.scene{border-radius:20px;overflow:hidden;height:170px;background:#16100c}
+.scene svg{width:100%;height:100%;display:block}
 .ticket{background:var(--card);color:var(--cink);border-radius:20px;overflow:hidden;box-shadow:0 12px 0 rgba(0,0,0,.25)}
 .ticket .head{background:#16100c;color:var(--card);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ticket .head b{font:700 18px "Reem Kufi",sans-serif;color:var(--sun)}
 .ticket .body{padding:18px;display:flex;flex-direction:column;gap:14px}
-.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
-.route .city{font:700 clamp(26px,8vw,36px)/1.1 "Reem Kufi",sans-serif;color:#9e2219}
-.route small{display:block;color:#6b4a3f;font-size:13px}
-.route svg{width:56px;height:24px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.dest{text-align:center}
+.dest .city{display:block;font:700 clamp(40px,13vw,58px)/1.05 "Reem Kufi",sans-serif;color:#9e2219}
+.dest small{color:#6b4a3f;font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .fields div{border-top:2px dashed #e0c9b5;padding-top:8px}
 .fields small{display:block;color:#6b4a3f;font-size:13px}
 .fields b{font-size:18px}
@@ -27,42 +28,59 @@
 .names li{background:#f6e2cf;color:#3b211a;border-radius:12px;padding:10px 12px;font-weight:800;display:flex;gap:8px;align-items:center}
 .names li span{font:700 14px "Reem Kufi",sans-serif;color:#9e2219;min-width:22px}
 .letter{font-size:18px;line-height:1.8}
-.letter p+p{margin-top:10px}
-.sign{font:700 22px "Reem Kufi",sans-serif;color:var(--sun);text-align:left}
+.letter p+p{margin-top:8px}
+.made{display:flex;flex-wrap:wrap;gap:6px}
+.made span{background:rgba(0,0,0,.2);border-radius:99px;padding:3px 12px;font-weight:700;font-size:15px}
 </style>
 </head>
 <body>
 <div id="root">
 <div class="sadu"></div>
-<div class="bar"><a class="home" href="./">‹ الألعاب</a><b>هدية</b></div>
+<div class="bar"><a class="home" href="./">‹ الألعاب</a><b>ذكرى الرحلة</b></div>
 <main id="app"></main>
 </div>
 <script>
 {
-/* ---- fill these in ---- */
 const TRIP={
-  group:"شلّة الرحلة",          // group name
-  from:"",                      // departure city, e.g. "الرياض"
-  to:"",                        // destination, e.g. "العلا"
-  when:"٢٠٢٦",                  // date or month
-  people:[],                    // ["خالد","سارة",...]
-  from_who:"",                  // who the gift is from
-  message:"سوّينا هالألعاب عشان ليالي الرحلة تكون أحلى، وعشان كل ضحكة ومقلب وتصويت ظالم يبقى ذكرى. شكراً إنكم الربع اللي يحلّون أي مشوار."
+  place:"شو لو",
+  region:"أريزونا",
+  year:"٢٠٢٦",
+  people:["ابو سعد","ابو كمال","خالد","ايوب","حجازي","الرومي","المعجل"]
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-const plane=`<svg viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12 H46" stroke="#c9a58f" stroke-width="2" stroke-dasharray="4 4"/><path d="M40 4 L54 12 L40 20 L43 12 Z" fill="#9e2219"/></svg>`;
+/* night over the pine country around Show Low: layered ridges, pines, a campfire */
+let s=7,R=()=>(s=s*16807%2147483647)/2147483647,pines="";
+for(let i=0;i<26;i++){const x=R()*420-10,h=34+R()*40,y=150-R()*14;pines+=`<path d="M${x} ${y-h} L${x+h*.28} ${y} H${x-h*.28} Z" fill="#0c1a14"/>`}
+const stars=Array.from({length:40},()=>`<circle cx="${(R()*400).toFixed(0)}" cy="${(R()*70).toFixed(0)}" r="${(R()*1.3+.3).toFixed(1)}" fill="#fff7ea" opacity="${(R()*.6+.3).toFixed(2)}"/>`).join("");
+const scene=`<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16100c"/><stop offset="1" stop-color="#3a1a14"/></linearGradient></defs>
+<rect width="400" height="170" fill="url(#sky)"/>${stars}
+<circle cx="320" cy="38" r="18" fill="#f3e6c8"/><circle cx="328" cy="33" r="16" fill="#1d120e"/>
+<path d="M0 120 L60 82 L110 108 L170 70 L230 104 L290 78 L350 106 L400 88 V170 H0Z" fill="#2a1611"/>
+<path d="M0 140 L80 112 L150 132 L220 106 L300 130 L400 112 V170 H0Z" fill="#1d120e"/>
+${pines}
+<rect y="150" width="400" height="20" fill="#0c1a14"/>
+<path d="M192 160 L200 138 L208 160Z" fill="#f5b301"/><path d="M196 160 L200 148 L204 160Z" fill="#9e2219"/>
+<path d="M186 162 H214" stroke="#6b4a3f" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
 document.getElementById("app").innerHTML=`
-<header><h1>هدية لـ ${esc(TRIP.group)}</h1><p class="sub">ألعاب سوّيناها مخصوص لرحلتنا ${esc(TRIP.when)}</p></header>
+<header><h1>ذكرى ${esc(TRIP.place)} ${esc(TRIP.year)}</h1><p class="sub">ألعاب سوّيناها مع بعض لليالي الرحلة، عشان تبقى السوالف معنا.</p></header>
+<div class="scene">${scene}</div>
 <article class="ticket" aria-label="تذكرة الرحلة">
-<div class="head"><b>تذكرة رحلة ${esc(TRIP.when)}</b><span>درجة: الربع</span></div>
+<div class="head"><b>رحلة ${esc(TRIP.year)}</b><span>درجة: الشلّة</span></div>
 <div class="body">
-${TRIP.from||TRIP.to?`<div class="route"><div><small>من</small><span class="city">${esc(TRIP.from||"—")}</span></div>${plane}<div><small>إلى</small><span class="city">${esc(TRIP.to||"—")}</span></div></div>`:""}
-<div class="fields"><div><small>المجموعة</small><b>${esc(TRIP.group)}</b></div><div><small>الموعد</small><b>${esc(TRIP.when)}</b></div><div><small>عدد الركاب</small><b>${TRIP.people.length?ar(TRIP.people.length):"الكل"}</b></div></div>
+<div class="dest"><small>الوجهة</small><span class="city">${esc(TRIP.place)}</span><small>${esc(TRIP.region)}</small></div>
+<div class="fields"><div><small>السنة</small><b>${esc(TRIP.year)}</b></div><div><small>عدد الشلّة</small><b>${ar(TRIP.people.length)}</b></div><div><small>الألعاب</small><b>٢</b></div></div>
 </div>
-${TRIP.people.length?`<div class="perf"></div><div class="body"><b>قائمة الركاب</b><ol class="names">${TRIP.people.map((n,i)=>`<li><span>${ar(i+1)}</span>${esc(n)}</li>`).join("")}</ol></div>`:""}
+<div class="perf"></div>
+<div class="body"><b>الشلّة</b><ol class="names">${TRIP.people.map((n,i)=>`<li><span>${ar(i+1)}</span>${esc(n)}</li>`).join("")}</ol></div>
 </article>
-<section class="panel letter"><p>${esc(TRIP.message)}</p>${TRIP.from_who?`<p class="sign">— ${esc(TRIP.from_who)}</p>`:""}</section>
+<section class="panel letter">
+<p>هالصفحة ذكرى لرحلتنا لـ${esc(TRIP.place)}. الألعاب طلعت من سوالفنا وطلباتنا وتجاربنا مع بعض: كل فكرة، كل «في خلل!»، وكل تعديل صار عشان الليلة تكون أحلى.</p>
+<p>كل اتهام ظالم، وكل واحد انكشف إنه برّا السالفة، وكل ذيب طلع من بين الربع، صار جزء من الرحلة.</p>
+</section>
+<section class="panel"><b>من صنع الشلّة</b><div class="made">${TRIP.people.map(n=>`<span>${esc(n)}</span>`).join("")}</div></section>
 <a class="big" href="./" style="display:grid;place-items:center;text-decoration:none;border-radius:14px">يلا نلعب</a>`;
 }
 </script>
