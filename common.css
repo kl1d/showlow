@@ -1,5 +1,6 @@
 /* Shared look for the trip games site: Sadu red ground, black and cream weave, saffron accent */
-:root{color-scheme:dark;--bg:#9e2219;--bg2:#7d1912;--ink:#fff7ea;--card:#fff7ea;--cink:#1b1410;--sun:#f5b301;--blk:#16100c;--mut:#f3d9c4;--ok:#3fbf7f}
+/* winter kashta night: coal ground, ember fire, cream, Sadu red accent */
+:root{color-scheme:dark;--bg:#24160f;--bg2:#36221a;--ink:#fbefe0;--card:#fbefe0;--cink:#1d130d;--sun:#ff8a3d;--blk:#140c08;--mut:#e6cdb5;--ok:#7fd49b;--sadu:#9e2219}
 :root.night{--bg:#150c0a;--bg2:#2a1611;--mut:#d9c3b3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -98,3 +99,8 @@ button:disabled{opacity:.5}
 .pin a{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:800;text-decoration:none;color:var(--mut);background:rgba(0,0,0,.18)}
 .pin a.kofi{padding:0;background:none;border-radius:7px;overflow:hidden}
 .pin a.kofi img{height:28px!important;width:auto;display:block}
+
+/* small ad box (ads.js fills it; stays hidden with no ad) */
+.ad{max-height:120px;overflow:hidden;border-radius:12px;background:rgba(0,0,0,.12);text-align:center}
+.ad ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+.ad:has(ins[data-ad-status="unfilled"]){display:none}

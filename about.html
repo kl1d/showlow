@@ -32,6 +32,7 @@
 .made{display:flex;flex-wrap:wrap;gap:6px}
 .made span{background:rgba(0,0,0,.2);border-radius:99px;padding:3px 12px;font-weight:700;font-size:15px}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7244804160041801" crossorigin="anonymous"></script>
 </head>
 <body>
 <div id="root">
@@ -87,9 +88,11 @@ document.getElementById("app").innerHTML=`
 <p>كل اتهام ظالم، وكل واحد انكشف إنه برّا السالفة، وكل ذيب طلع من بين الربع، صار جزء من الرحلة.</p>
 </section>
 <section class="panel"><b>من صنع الشلّة</b><div class="made">${TRIP.people.map(n=>`<span>${esc(n)}</span>`).join("")}</div></section>
+<div class="ad" hidden></div>
 <a class="big" href="./" style="display:grid;place-items:center;text-decoration:none;border-radius:14px">يلا نلعب</a>
 `;
 }
 </script>
+<script src="ads.js"></script>
 </body>
 </html>

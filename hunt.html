@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c120c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c120c'/%3E%3Cpath d='M14 10 L24 26 L40 26 L50 10 L52 34 Q52 50 32 56 Q12 50 12 34 Z' fill='%238a8178'/%3E%3Ccircle cx='24' cy='35' r='3' fill='%23ffcf3d'/%3E%3Ccircle cx='40' cy='35' r='3' fill='%23ffcf3d'/%3E%3C/svg%3E">
+<title>صيد الذيب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+/* desert winter night by the kashta: coal ground, ember fire, sand dunes */
+:root{--bg:#1c120c;--bg2:#2b1b12;--ink:#fbefe0;--card:#fbefe0;--cink:#1d130d;--sun:#ff8a3d;--blk:#140c08;--mut:#e3c9b0;--ok:#7fd49b}
+.sadu{height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26 Q20 6 45 14 Q70 22 90 8 Q105 0 120 10 V26Z' fill='%23140c08'/%3E%3C/svg%3E") 0 100%/120px 26px repeat-x,linear-gradient(to bottom,#ff8a3d,#ffb36b);padding-top:env(safe-area-inset-top,0px)}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.hud .stat{background:var(--bg2);border-radius:14px;padding:6px 12px;text-align:center}
+.hud .stat small{display:block;font-size:12px;color:var(--mut)}
+.hud .stat b{font:700 26px/1.1 "Reem Kufi",sans-serif;font-variant-numeric:tabular-nums}
+.combo{font:700 18px "Reem Kufi",sans-serif;color:var(--sun);min-width:64px;text-align:center}
+.timebar{height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.timebar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a3d,#ffcf3d);transform-origin:right;transition:transform .1s linear}
+body.playing .pin,body.playing .bar{display:none}
+.field{position:relative;width:min(100%,calc((100dvh - 200px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*.82));margin:0 auto;border-radius:22px;overflow:hidden;
+  background:radial-gradient(circle at 78% 12%,#f3e6c8 0 18px,rgba(243,230,200,.18) 19px 40px,transparent 41px),
+  radial-gradient(1px 1px at 20% 15%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 8%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 60% 22%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 10% 30%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 88% 34%,#fff8 50%,transparent 51%),
+  linear-gradient(to bottom,#120b08 0%,#2a1810 55%,#5a3420 100%);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:15% 8px 10px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.field.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hole{position:relative;aspect-ratio:1/1.05;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.critter{position:absolute;left:12%;width:76%;bottom:14%;transform:translateY(115%);transition:transform .12s ease-out;pointer-events:none}
+.hole.up .critter{transform:translateY(0)}
+.hole.hit .critter{transform:translateY(25%) scale(.85,.7);transition:transform .08s}
+.critter svg{width:100%;height:auto;display:block}
+.cover{position:absolute;left:-4%;right:-4%;bottom:0;height:38%;pointer-events:none}
+.cover svg{width:100%;height:100%;display:block}
+.pop{position:absolute;left:0;right:0;top:20%;text-align:center;font:700 26px "Reem Kufi",sans-serif;color:#ffcf3d;text-shadow:0 2px 0 #140c08;pointer-events:none;animation:rise .7s ease-out forwards}
+.pop.bad{color:#ff6b5e}
+@keyframes rise{to{transform:translateY(-60%);opacity:0}}
+.big-score{font:700 clamp(64px,22vw,96px)/1 "Reem Kufi",sans-serif;color:var(--sun);text-align:center}
+.newbest{display:inline-block;background:var(--sun);color:var(--blk);border-radius:99px;padding:2px 14px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.stats div{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 4px}
+.stats b{display:block;font:700 22px "Reem Kufi",sans-serif}
+.stats small{font-size:12px;color:var(--mut)}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+.legend div{background:rgba(0,0,0,.2);border-radius:12px;padding:6px 2px}
+.legend svg{width:44px;height:44px;display:block;margin:0 auto 2px}
+.hero{border-radius:20px;overflow:hidden;height:150px}
+.hero svg{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.critter,.pop{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="root">
+<div class="sadu"></div>
+<nav class="pin" aria-label="دعم">
+<a href="https://ko-fi.com/P5E52BHR44" target="_blank" rel="noopener" class="kofi"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="28" style="height:28px;border:0;display:block"></a>
+<a href="https://github.com/kl1d/showlow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg>نجمة</a>
+<a href="https://kl1d.me" dir="ltr">kl1d.me</a>
+</nav>
+<div class="bar"><a class="home" href="./">‹ الألعاب</a><button id="menuBtn" aria-label="القائمة"><span class="burger"></span>القائمة</button></div>
+<main id="app"></main>
+</div>
+
+<div id="sheet" hidden>
+<div class="scrim" data-close></div>
+<section class="sheetp" role="dialog" aria-modal="true" aria-label="القائمة">
+<div class="tabs"><button data-tab="how" class="on">طريقة اللعب</button><button data-tab="pts">النقاط</button><button class="x" data-close aria-label="إغلاق">×</button></div>
+<div class="tabc" id="tab-how">
+<p>الليل نزل على الكشتة، والذيابة يدورون الغنم. اصطادهم قبل ما يهربون!</p>
+<ol>
+<li>عندك <b>٦٠ ثانية</b>. الذيابة يطلعون من ورا الشجيرات ويختفون بسرعة.</li>
+<li>اضغط على <b>الذيب</b> قبل ما يختفي.</li>
+<li><b>لا تضغط على الغنم!</b> تخسر نقاط وتنقطع سلسلتك.</li>
+<li>الذيب <b>الذهبي</b> نادر وقيمته كبيرة، و<b>الدلّة</b> تعطيك وقت زيادة.</li>
+<li>كل ما مشى الوقت، صاروا أسرع.</li>
+</ol>
+<h3>تحدّي الشلّة</h3>
+<p>أنشئ تحدّي وعطِ الكود لربعك. كل واحد يلعب من جواله بوقته، وأحسن نتيجة لكل واحد تطلع بلوحة الترتيب عند الكل. التحدي يبقى ٧ أيام من آخر نتيجة.</p>
+</div>
+<div class="tabc" id="tab-pts" hidden>
+<ul class="ptlist">
+<li><span class="pt">+١</span><span>كل ذيب تصيده</span></li>
+<li><span class="pt">×٢ ×٣ ×٤</span><span>السلسلة: كل ٥ ذيابة ورا بعض بدون غلط، يزيد المضاعف</span></li>
+<li><span class="pt">+٥</span><span>الذيب الذهبي (يتضاعف مع السلسلة)</span></li>
+<li><span class="pt">+٣ث</span><span>الدلّة: ٣ ثواني زيادة</span></li>
+<li><span class="pt">−٣</span><span>لو ضغطت على غنمة، والسلسلة ترجع من الصفر</span></li>
+</ul>
+<p class="sub">لو هرب ذيب منك، السلسلة ترجع من الصفر بس ما تخسر نقاط.</p>
+</div>
+</section>
+</div>
+
+<script src="mqtt.min.js"></script>
+<script src="sync.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const app=$("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+
+let S={};
+try{S=JSON.parse(localStorage.getItem("ShowLow-hunt"))||{}}catch(e){}
+S=Object.assign({screen:"home",best:0,games:0,code:null,myName:"",myId:null},S);
+if(!S.myName){for(const k of ["ShowLow-wolf","ShowLow-v1"]){try{const o=JSON.parse(localStorage.getItem(k));if(o&&o.myName){S.myName=o.myName;break}}catch(e){}}}
+if(!S.myId)S.myId="h"+Math.random().toString(36).slice(2,10);
+const save=()=>{try{localStorage.setItem("ShowLow-hunt",JSON.stringify(S))}catch(e){}};
+let msg="";
+
+/* ---------- art ---------- */
+const ART={
+wolf:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 10 L34 40 L66 40 L84 10 L88 54 Q88 86 50 98 Q12 86 12 54 Z" fill="#8a8178"/><path d="M22 18 L32 38 L26 40Z M78 18 L68 38 L74 40Z" fill="#5c534b"/><path d="M50 62 Q34 64 28 76 Q50 96 72 76 Q66 64 50 62Z" fill="#d9d1c5"/><circle cx="35" cy="55" r="6" fill="#ffcf3d"/><circle cx="65" cy="55" r="6" fill="#ffcf3d"/><circle cx="36" cy="56" r="2.4" fill="#140c08"/><circle cx="64" cy="56" r="2.4" fill="#140c08"/><path d="M44 74 L56 74 L50 81Z" fill="#140c08"/></svg>`,
+gold:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 10 L34 40 L66 40 L84 10 L88 54 Q88 86 50 98 Q12 86 12 54 Z" fill="#ffc93d"/><path d="M22 18 L32 38 L26 40Z M78 18 L68 38 L74 40Z" fill="#e09a1a"/><path d="M50 62 Q34 64 28 76 Q50 96 72 76 Q66 64 50 62Z" fill="#fff0b8"/><circle cx="35" cy="55" r="6" fill="#140c08"/><circle cx="65" cy="55" r="6" fill="#140c08"/><circle cx="37" cy="53" r="2" fill="#fff"/><circle cx="67" cy="53" r="2" fill="#fff"/><path d="M44 74 L56 74 L50 81Z" fill="#140c08"/><path d="M50 2 l3 6 6 1 -4.5 4 1 6 -5.5-3 -5.5 3 1-6 -4.5-4 6-1z" fill="#fff"/></svg>`,
+sheep:`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#f6f1e7"><circle cx="28" cy="42" r="16"/><circle cx="50" cy="32" r="19"/><circle cx="72" cy="42" r="16"/><circle cx="34" cy="62" r="17"/><circle cx="66" cy="62" r="17"/></g><ellipse cx="27" cy="60" rx="10" ry="5" fill="#3a2a20" transform="rotate(-25 27 60)"/><ellipse cx="73" cy="60" rx="10" ry="5" fill="#3a2a20" transform="rotate(25 73 60)"/><ellipse cx="50" cy="68" rx="15" ry="21" fill="#3a2a20"/><circle cx="44" cy="63" r="3" fill="#fff"/><circle cx="56" cy="63" r="3" fill="#fff"/><ellipse cx="50" cy="80" rx="5" ry="3" fill="#6b5244"/></svg>`,
+dalla:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M41 8 h18 l-3 9 h-12z" fill="#ffd36b"/><circle cx="50" cy="6" r="4" fill="#ffd36b"/><path d="M36 19 h28 l7 48 q-21 13 -42 0z" fill="#e8b04a"/><path d="M64 28 q26 -5 25 -24 l-8 3 q-1 12 -17 14z" fill="#e8b04a"/><path d="M27 69 h46 l5 16 h-56z" fill="#c98f2a"/><path d="M36 24 q-15 10 -11 32" stroke="#c98f2a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M44 30 h6 v28 h-6z" fill="#fff3" /></svg>`
+};
+const COVER=`<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q4 14 18 16 Q26 2 40 10 Q52 0 64 9 Q78 2 86 15 Q98 14 100 40Z" fill="#4a2e1c"/><path d="M8 20 l-4-8 M22 10 l-2-9 M42 8 l1-8 M62 8 l3-8 M84 14 l5-7" stroke="#6b4428" stroke-width="2.5" stroke-linecap="round"/><path d="M0 40 Q22 24 44 31 Q66 20 100 33 V40Z" fill="#33200f"/></svg>`;
+const HERO=(()=>{let s=11,R=()=>(s=s*16807%2147483647)/2147483647,stars="";for(let i=0;i<40;i++)stars+=`<circle cx="${(R()*400).toFixed(0)}" cy="${(R()*70).toFixed(0)}" r="${(R()*1.2+.3).toFixed(1)}" fill="#fbefe0" opacity="${(R()*.6+.3).toFixed(2)}"/>`;
+return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120b08"/><stop offset="1" stop-color="#3a2216"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="150" fill="url(#hs)"/>${stars}<circle cx="330" cy="34" r="16" fill="#f3e6c8"/>
+<path d="M0 112 Q70 80 150 100 Q240 74 320 96 Q370 84 400 92 V150 H0Z" fill="#5a3420"/><path d="M0 128 Q90 108 190 122 Q290 104 400 120 V150 H0Z" fill="#7a4a2a"/>
+<path d="M40 122 L80 92 L120 122Z" fill="#140c08"/><path d="M80 92 L80 122" stroke="#9e2219" stroke-width="3"/><path d="M50 122 h60" stroke="#9e2219" stroke-width="4" stroke-dasharray="6 4"/>
+<circle cx="200" cy="120" r="34" fill="url(#glow)"/><path d="M190 126 L200 102 L210 126Z" fill="#ff8a3d"/><path d="M195 126 L200 112 L205 126Z" fill="#ffcf3d"/><path d="M184 128 H216" stroke="#33200f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(300 84) scale(.42)">${ART.wolf.replace('<svg viewBox="0 0 100 100" aria-hidden="true">','').replace('</svg>','')}</g></svg>`})();
+
+/* ---------- crew challenge sync (results kept 7 days from the last update) ---------- */
+let SY=null,live=false,board={},lastAnswer=0;
+function disconnect(){if(SY){SY.close();SY=null}live=false}
+function myRecord(){return {name:S.myName,best:S.best,games:S.games,t:Date.now()}}
+function connect(){
+  disconnect();board={};if(!S.code)return;
+  const sy=LiveSync("hunt-"+S.code,{
+    open(){if(SY!==sy)return;live=true;if(S.myName&&S.best)SY.pub("p/"+S.myId,myRecord());SY.say("ping",{});draw()},
+    fail(){if(SY===sy){disconnect();msg="ما قدرنا نتصل بالتحدّي، تأكد من النت";draw()}},
+    err(){msg="ما وصل، تأكد من النت";draw()},
+    msg(p,m){
+      if(SY!==sy)return;
+      if(p[0]==="ping"){if(Date.now()-lastAnswer>1500&&S.myName&&S.best){lastAnswer=Date.now();SY.pub("p/"+S.myId,myRecord())}return}
+      if(p[0]==="p"&&typeof p[1]==="string"){if(m&&typeof m.name==="string"&&Number.isFinite(+m.best))board[p[1]]={name:m.name.slice(0,20),best:Math.max(0,Math.min(9999,Math.round(+m.best))),games:+m.games||0};else delete board[p[1]]}
+      draw();
+    }},{keepSeconds:7*24*3600});
+  SY=sy;
+}
+const submit=()=>{if(SY&&S.myName&&S.best)SY.pub("p/"+S.myId,myRecord())};
+
+/* ---------- game ---------- */
+const N=9,ROUND=Math.max(5,Math.min(60,+new URLSearchParams(location.search).get("t")||60))*1000;
+let G=null,raf=0;/* raf holds the timer interval id */
+function newGame(){
+  G={score:0,combo:0,maxCombo:0,wolves:0,golden:0,sheepHit:0,escaped:0,taps:0,dallas:0,end:performance.now()+ROUND,start:performance.now(),holes:Array.from({length:N},()=>null),over:false,timers:[]};
+}
+const elapsed=()=>performance.now()-G.start;
+const mult=()=>Math.min(4,1+Math.floor(G.combo/5));
+function spawn(){
+  if(!G||G.over)return;
+  const t=Math.min(1,elapsed()/ROUND);
+  const free=G.holes.map((h,i)=>h?null:i).filter(i=>i!==null);
+  if(free.length){
+    const i=free[Math.floor(Math.random()*free.length)],r=Math.random();
+    const kind=r<.05&&G.dallas<3?"dalla":r<.11?"gold":r<.11+.18+.12*t?"sheep":"wolf";
+    if(kind==="dalla")G.dallas++;
+    const stay=(kind==="gold"?700:1150-520*t)+Math.random()*250;
+    showCritter(i,kind,stay);
+  }
+  const gap=880-480*t+Math.random()*160;
+  G.timers.push(setTimeout(spawn,gap));
+  if(t>.45&&Math.random()<.35)G.timers.push(setTimeout(spawn,gap/2));
+}
+function showCritter(i,kind,stay){
+  const el=document.querySelector(`.hole[data-i="${i}"]`);if(!el)return;
+  const c={kind,hit:false};G.holes[i]=c;
+  el.querySelector(".critter").innerHTML=ART[kind];
+  el.classList.remove("hit");el.classList.add("up");
+  c.timer=setTimeout(()=>{
+    if(G.holes[i]!==c)return;
+    if(!c.hit&&(kind==="wolf"||kind==="gold")){G.escaped++;G.combo=0;hud()}
+    hide(i);
+  },stay);
+}
+function hide(i){const el=document.querySelector(`.hole[data-i="${i}"]`);if(el)el.classList.remove("up","hit");G.holes[i]=null}
+function popText(i,txt,bad){const el=document.querySelector(`.hole[data-i="${i}"]`);if(!el)return;const s=document.createElement("span");s.className="pop"+(bad?" bad":"");s.textContent=txt;el.appendChild(s);setTimeout(()=>s.remove(),700)}
+function tapHole(i){
+  if(!G||G.over)return;const c=G.holes[i];G.taps++;
+  if(!c||c.hit)return;
+  c.hit=true;clearTimeout(c.timer);
+  const el=document.querySelector(`.hole[data-i="${i}"]`);el.classList.add("hit");
+  if(c.kind==="wolf"||c.kind==="gold"){
+    const base=c.kind==="gold"?5:1,pts=base*mult();G.score+=pts;G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
+    if(c.kind==="gold")G.golden++;else G.wolves++;
+    popText(i,"+"+ar(pts));try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+  }else if(c.kind==="sheep"){
+    G.score=Math.max(0,G.score-3);G.combo=0;G.sheepHit++;popText(i,"−٣ غنمة!",true);
+    const f=$("field");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
+  }else if(c.kind==="dalla"){G.end+=3000;popText(i,"+٣ ثواني")}
+  hud();setTimeout(()=>{if(G&&G.holes[i]===c)hide(i)},220);
+}
+function hud(){
+  if(!G)return;
+  const sc=$("sc"),cb=$("cb");if(!sc)return;
+  sc.textContent=ar(G.score);cb.textContent=mult()>1?"×"+ar(mult()):G.combo>1?"سلسلة "+ar(G.combo):"";
+}
+function loop(){
+  if(!G||G.over)return;
+  const left=Math.max(0,G.end-performance.now());
+  const bar=$("tb");if(bar)bar.style.transform=`scaleX(${Math.min(1,left/ROUND)})`;
+  const tl=$("tl");if(tl)tl.textContent=ar(Math.ceil(left/1000));
+  if(left<=0){finish();return}
+}
+function start(){
+  newGame();S.screen="play";draw();
+  G.timers.push(setTimeout(spawn,500));clearInterval(raf);raf=setInterval(loop,100);loop();
+}
+function finish(){
+  G.over=true;clearInterval(raf);G.timers.forEach(clearTimeout);G.holes.forEach(c=>c&&clearTimeout(c.timer));
+  S.games++;G.newBest=G.score>S.best;if(G.newBest)S.best=G.score;
+  S.last={score:G.score,wolves:G.wolves,golden:G.golden,sheep:G.sheepHit,maxCombo:G.maxCombo,newBest:G.newBest};
+  S.screen="over";save();
+  if(G.newBest||S.games===1)submit();
+  draw();
+}
+
+/* ---------- screens ---------- */
+const boardHTML=()=>{
+  const rows=Object.entries(board).sort((a,b)=>b[1].best-a[1].best);
+  if(!rows.length)return `<p class="sub">ما أحد سجّل نتيجة للحين. العب وكن الأول!</p>`;
+  return `<ol class="score">${rows.map(([id,r],k)=>`<li class="${k===0?"first":""}"><span class="n">${ar(k+1)}</span><b>${esc(r.name)}${id===S.myId?" (أنت)":""}</b><span class="d" style="color:inherit;opacity:.7;font-weight:500;font-size:13px">${r.games?ar(r.games)+" لعبة":""}</span><span class="n">${ar(r.best)}</span></li>`).join("")}</ol>`;
+};
+const challengePanel=()=>{
+  if(!S.code)return `<section class="panel"><h2>تحدّي الشلّة</h2><p class="sub">العبوا كل واحد من جواله، وشوفوا مين أحسن صيّاد بينكم.</p>
+  <form class="row" id="join"><input type="text" class="code" id="jcode" inputmode="numeric" placeholder="كود التحدّي" autocomplete="off"><button class="sm" style="background:var(--sun);color:var(--blk);min-height:52px">انضم</button></form>
+  <button class="ghost sm" id="create">أنشئ تحدّي جديد</button>${msg?`<p class="warn">${esc(msg)}</p>`:""}</section>`;
+  return `<section class="panel"><div class="row" style="justify-content:space-between"><h2>تحدّي الشلّة</h2><span class="pill" dir="ltr" style="background:rgba(0,0,0,.25)">${esc(S.code)}</span></div>
+  ${S.myName?"":`<form class="row" id="nameform"><input type="text" id="myname" maxlength="20" placeholder="اسمك أو لقبك" autocomplete="off"><button class="sm" style="background:var(--sun);color:var(--blk)">حفظ</button></form>`}
+  ${live?boardHTML():`<p class="sub">يتصل…</p>`}${msg?`<p class="warn">${esc(msg)}</p>`:""}
+  <p class="sub" style="font-size:14px">عطِ الكود لربعك. تنحفظ أحسن نتيجة لكل واحد، والتحدّي ينمسح لحاله بعد ٧ أيام من آخر نتيجة.</p>
+  <div class="row"><button class="ghost sm" id="rename" style="flex:1">${S.myName?esc(S.myName)+" · تعديل":"الاسم"}</button><button class="ghost sm" id="leave" style="flex:1">اطلع من التحدّي</button></div></section>`;
+};
+const V={
+home(){
+  return `<header><h1>صيد الذيب</h1><p class="sub">الذيابة حول الكشتة، والغنم بخطر. عندك دقيقة.</p></header>
+  <div class="hero">${HERO}</div>
+  <div class="legend"><div>${ART.wolf}اصطده<br><b>+١</b></div><div>${ART.gold}ذهبي<br><b>+٥</b></div><div>${ART.dalla}دلّة<br><b>+٣ث</b></div><div>${ART.sheep}لا تلمسه<br><b>−٣</b></div></div>
+  ${S.best?`<p style="text-align:center">أحسن نتيجة لك: <b style="color:var(--sun);font-size:22px">${ar(S.best)}</b></p>`:""}
+  <button class="big" id="play">ابدأ الصيد</button>
+  ${challengePanel()}`;
+},
+play(){
+  return `<div class="hud"><div class="stat"><small>النقاط</small><b id="sc">٠</b></div><div class="combo" id="cb"></div><div class="stat"><small>الوقت</small><b id="tl">٦٠</b></div></div>
+  <div class="timebar"><i id="tb"></i></div>
+  <div class="field" id="field">${Array.from({length:N},(_,i)=>`<div class="hole" data-i="${i}"><div class="critter"></div><div class="cover">${COVER}</div></div>`).join("")}</div>
+  <button class="ghost sm" id="quit" style="align-self:center;min-width:140px">إنهاء</button>`;
+},
+over(){
+  const L=S.last||{};
+  return `<header style="text-align:center"><p class="sub">انتهى الوقت!</p><div class="big-score">${ar(L.score||0)}</div>${L.newBest?`<span class="newbest">رقم قياسي جديد!</span>`:`<p class="sub">أحسن نتيجة: ${ar(S.best)}</p>`}</header>
+  <div class="stats"><div><b>${ar(L.wolves||0)}</b><small>ذيب</small></div><div><b>${ar(L.golden||0)}</b><small>ذهبي</small></div><div><b>${ar(L.maxCombo||0)}</b><small>أطول سلسلة</small></div><div><b>${ar(L.sheep||0)}</b><small>غنمة</small></div></div>
+  ${challengePanel()}
+  <div class="foot"><button class="big" id="play">مرة ثانية</button><button class="ghost sm" id="home">الرئيسية</button></div>`;
+}
+};
+function draw(){
+  document.body.classList.toggle("playing",S.screen==="play");
+  if(S.screen==="play"&&!G)S.screen="home";
+  if(S.screen==="play"&&document.getElementById("field"))return; /* never redraw the live field */
+  const ae=document.activeElement&&document.activeElement.id;
+  app.innerHTML=(V[S.screen]||V.home)();
+  if(ae&&$(ae)&&ae!=="play")$(ae).focus();
+  if(S.screen==="play")hud();
+}
+
+/* ---------- input ---------- */
+app.addEventListener("pointerdown",e=>{const h=e.target.closest(".hole");if(h){e.preventDefault();tapHole(+h.dataset.i)}});
+app.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(e.target.id==="join"){const c=toEn($("jcode").value);if(c.length!==6){msg="الكود ٦ أرقام";draw();return}msg="";S.code=c;save();connect();draw()}
+  if(e.target.id==="nameform"){const v=$("myname").value.trim().slice(0,20);if(!v)return;S.myName=v;save();submit();draw()}
+});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="play")start();
+  else if(b.id==="home"){S.screen="home";save();draw()}
+  else if(b.id==="quit"){if(b.dataset.sure){G.end=0}else{b.dataset.sure=1;b.textContent="متأكد؟"}}
+  else if(b.id==="create"){msg="";S.code=String(100000+Math.floor(Math.random()*900000));save();connect();draw()}
+  else if(b.id==="leave"){if(b.dataset.sure){if(SY&&b.dataset.wipe)SY.pub("p/"+S.myId,null);disconnect();S.code=null;board={};save();draw()}else{b.dataset.sure=1;b.dataset.wipe=1;b.textContent="متأكد؟ تنحذف نتيجتك منه"}}
+  else if(b.id==="rename"){S.myName="";save();draw();setTimeout(()=>$("myname")&&$("myname").focus(),50)}
+});
+
+/* menu sheet */
+const sheet=$("sheet");
+const showTab=t=>{sheet.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));["how","pts"].forEach(k=>$("tab-"+k).hidden=k!==t);sheet.querySelector(".sheetp").scrollTop=0};
+$("menuBtn").addEventListener("click",()=>{sheet.hidden=false;document.body.style.overflow="hidden";showTab("how")});
+sheet.addEventListener("click",e=>{const b=e.target.closest("[data-tab],[data-close]");if(!b)return;if(b.dataset.tab)showTab(b.dataset.tab);else{sheet.hidden=true;document.body.style.overflow=""}});
+
+/* keep the screen awake during a round */
+let wake=null;
+document.addEventListener("click",()=>{try{if(!wake&&navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>{wake=l;l.addEventListener("release",()=>{wake=null})}).catch(()=>{})}catch(e){}},true);
+
+if(S.screen==="play")S.screen="home";
+if(S.code)connect();
+draw();
+}
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 /* Shared live sync for the trip games.
    Uses a free public MQTT broker over secure WebSocket (MQTT 5).
    - Messages are "retained" so a phone that joins late (or reconnects) gets the latest players, state and votes.
-   - Every message expires on the broker after KEEP_SECONDS, so nothing is kept long-term.
+   - Every message expires on the broker after KEEP_SECONDS (12h by default, games can ask for longer), so nothing is kept long-term.
    - wipeAll() deletes everything this game has stored on the broker right away. */
-window.LiveSync = function (room, h) {
-  const BROKER = "wss://broker.emqx.io:8084/mqtt";
-  const KEEP_SECONDS = 12 * 60 * 60;
+window.LiveSync = function (room, h, opts) {
+  const BROKER = "wss://broker.hivemq.com:8884/mqtt";
+  const KEEP_SECONDS = (opts && opts.keepSeconds) || 12 * 60 * 60;
   const base = "showlow/v3/" + room + "/";
   const seen = new Set();
   let open = false, dead = false;
