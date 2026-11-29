@@ -5,7 +5,7 @@
    Pages opt in by adding <div class="ad"></div> where the box should go. */
 (function () {
   const AD_CLIENT = "ca-pub-7244804160041801";   // e.g. "ca-pub-1234567890123456"
-  const AD_SLOT = "";     // e.g. "1234567890"
+  const AD_SLOT = "5314098822";     // e.g. "1234567890"
   const boxes = document.querySelectorAll(".ad");
   /* preview: on localhost (or any page opened with ?adpreview) show a stand-in box the size of a real ad,
      since Google only serves real ads on the approved domain */
