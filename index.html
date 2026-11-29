@@ -1,0 +1,487 @@
+<title>مين برّا السالفة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a loud, warm party game for friends on a trip
+   IDEA a Sadu-woven majlis cushion; the secret is a playing card you flip
+   PICTURE the big card at the centre of every screen
+   COLOUR Sadu red ground, black and cream weave, saffron accent
+   TYPE Reem Kufi display + Tajawal text
+   LAYOUT one column, card centred, actions pinned below; same on phone and laptop */
+:root{color-scheme:dark;--bg:#9e2219;--bg2:#7d1912;--ink:#fff7ea;--card:#fff7ea;--cink:#1b1410;--sun:#f5b301;--blk:#16100c;--mut:#f3d9c4;--ok:#3fbf7f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
+.sadu{height:26px;background:conic-gradient(from 135deg at 50% 0,var(--blk) 90deg,transparent 0) 0 0/26px 13px repeat-x,conic-gradient(from -45deg at 50% 100%,var(--card) 90deg,transparent 0) 0 13px/26px 13px repeat-x,var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
+main{max-width:560px;margin:0 auto;padding-block:20px 32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));min-height:calc(100% - 52px);display:flex;flex-direction:column;gap:18px}
+h1{font:700 clamp(34px,9vw,50px)/1.1 "Reem Kufi",sans-serif;margin:6px 0 0;letter-spacing:0}
+h2{font:700 26px/1.2 "Reem Kufi",sans-serif;margin:0}
+p{margin:0}
+.sub{color:var(--mut)}
+.panel{background:var(--bg2);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text]{flex:1;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid transparent;background:var(--card);color:var(--cink);min-width:0}
+input[type=text]:focus{outline:none;border-color:var(--sun)}
+input.code{font:700 26px "Reem Kufi",sans-serif;letter-spacing:.12em;text-align:center;direction:ltr}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;transition:transform .1s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.big{background:var(--sun);color:var(--blk);font-size:21px;min-height:60px;width:100%}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--mut)}
+.sm{min-height:40px;padding:6px 12px;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:16px;padding:5px;gap:5px}
+.seg button{background:transparent;color:var(--mut);min-height:52px;font-size:16px;line-height:1.25}
+.seg button.on{background:var(--card);color:var(--cink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;color:var(--ink);border:2px solid var(--mut);min-height:42px;padding:6px 14px;font-weight:500}
+.chip.on{background:var(--card);color:var(--cink);border-color:var(--card);font-weight:800}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plist li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.18);border-radius:12px;padding:6px;padding-inline-start:14px}
+.plist li span{flex:1;font-weight:700}
+.x{background:transparent;color:var(--mut);min-height:36px;width:36px;padding:0;font-size:20px}
+.stage{flex:1;display:grid;place-items:center;perspective:1200px;min-height:340px}
+.card{width:min(300px,78vw);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1);cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.back{background:var(--blk);color:var(--card);border:10px solid var(--card)}
+.back::before{content:"";position:absolute;inset:12px;border-radius:10px;background:conic-gradient(from 45deg,var(--bg) 25%,transparent 0 50%,var(--bg) 0 75%,transparent 0) 0 0/34px 34px;opacity:.55}
+.back b{position:relative;font:700 30px/1.2 "Reem Kufi",sans-serif;background:var(--blk);padding:10px 16px;border-radius:12px}
+.front{background:var(--card);color:var(--cink);transform:rotateY(180deg);gap:10px}
+.front .cat{font-size:15px;font-weight:700;color:var(--bg);background:#f6e2cf;padding:4px 12px;border-radius:99px}
+.front .word{font:700 clamp(34px,10vw,48px)/1.15 "Reem Kufi",sans-serif}
+.front.out{background:var(--blk);color:var(--sun)}
+.front.out .cat{background:var(--sun);color:var(--blk)}
+.hand{font:700 clamp(28px,8vw,40px)/1.2 "Reem Kufi",sans-serif;text-align:center}
+.timer{font:700 clamp(64px,22vw,110px)/1 "Reem Kufi",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--sun)}
+.pairs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}
+.pairs li{background:rgba(0,0,0,.18);padding:8px 14px;border-radius:12px}
+.pairs b{color:var(--sun)}
+.pairs li.done{opacity:.45}
+.pairs li.now{background:var(--card);color:var(--cink);font-size:20px;padding:14px}
+.pairs li.now b{color:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;list-style:none;margin:0;padding:0}
+.steps li{text-align:center;font-size:13px;font-weight:700;color:var(--mut);border-top:5px solid rgba(0,0,0,.25);padding-top:4px}
+.steps li.on{color:var(--sun);border-color:var(--sun)}
+.steps li.ok{border-color:var(--mut)}
+.ask{font:700 clamp(30px,9vw,44px)/1.25 "Reem Kufi",sans-serif;text-align:center;background:var(--card);color:var(--cink);border-radius:18px;padding:20px 12px}
+.ask b{color:var(--bg);font-size:1.3em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.grid button{background:var(--card);color:var(--cink);font-size:18px}
+.grid button.right{background:var(--ok);color:#fff}
+.grid button.wrong{background:var(--blk);color:var(--mut)}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.seats button{background:var(--card);color:var(--cink);font:700 26px "Reem Kufi",sans-serif;min-height:64px}
+.bigcode{font:700 clamp(40px,13vw,60px)/1 "Reem Kufi",sans-serif;letter-spacing:.1em;text-align:center;direction:ltr;background:var(--card);color:var(--cink);border-radius:16px;padding:14px 8px;user-select:all}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--bg2);border-radius:99px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.pill b{color:var(--sun);font-size:19px}
+.score{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.score li{display:grid;grid-template-columns:28px 1fr auto auto;gap:10px;align-items:center;background:rgba(0,0,0,.18);padding:10px 14px;border-radius:12px}
+.score li.first{background:var(--card);color:var(--cink)}
+.score .n{font:700 22px "Reem Kufi",sans-serif;font-variant-numeric:tabular-nums}
+.score .d{color:var(--ok);font-weight:800;white-space:nowrap}
+.banner{background:var(--card);color:var(--cink);border-radius:18px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.banner h2{color:var(--bg)}
+.warn{color:var(--sun);font-weight:700}
+.foot{display:flex;flex-direction:column;gap:10px}
+.rules{background:transparent;padding:0}
+.rules summary{cursor:pointer;font-weight:700;color:var(--mut)}
+.rules ol{margin:8px 0 0;padding-inline-start:22px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+
+<div dir="rtl" lang="ar" style="height:100%">
+<div class="sadu"></div>
+<main id="app"></main>
+</div>
+
+<script>
+{
+const WORDS={
+"أكلات":["كبسة","مندي","جريش","مطازيز","شاورما","برجر","بيتزا","فلافل","سمبوسة","لقيمات","كنافة","مضغوط","مرقوق","فول","معصوب","سوشي","مكرونة","حنيني"],
+"أماكن":["مطار","مستشفى","مدرسة","سوق","ملعب","مسجد","صيدلية","مخيم","شاليه","فندق","بحر","سينما","مطعم","بنك","حديقة","جامعة","محطة بنزين","صالون حلاقة"],
+"سفر ورحلات":["شنطة","جواز سفر","خيمة","بوصلة","نظارة شمس","كاميرا","تذكرة طيارة","خريطة","شاحن","ترمس قهوة","فطور فندق","باص","قارب","منظار","فحم","شواية","كشتة","استراحة"],
+"حيوانات":["جمل","صقر","حصان","قطوة","أسد","زرافة","دلفين","بطريق","تمساح","فيل","ضب","نسر","قرد","غزال","أرنب","حوت","ثعبان","نحلة"],
+"مهن":["طبيب","طيار","مهندس","معلم","طباخ","شرطي","محامي","نجار","ممرض","رسام","مذيع","حلاق","مزارع","سباك","صحفي","رائد فضاء","لاعب كورة","مصور"],
+"أغراض البيت":["ثلاجة","مكيف","كنب","مخدة","دلة","مكنسة","تلفزيون","غسالة","مراية","سجادة","ستارة","مبخرة","فرن","ساعة جدار","مصباح","طاولة","دولاب","ريموت"],
+"رياضة":["كورة قدم","سباحة","تنس","بولينج","ملاكمة","سلة","طائرة","تزلج","غوص","ركوب خيل","رماية","جري","شطرنج","بلوت","قولف","دراجة","كاراتيه","تسلق"],
+"دول ومدن":["الرياض","جدة","أبها","العلا","دبي","القاهرة","إسطنبول","لندن","باريس","طوكيو","جورجيا","المالديف","بالي","نيويورك","روما","مدريد","البوسنة","المغرب"]
+};
+const CATS=Object.keys(WORDS);
+const DEF={mode:"net",screen:"setup",players:["خالد","سارة","فهد","نورة","عبدالله"].map(n=>({name:n,score:0})),cats:CATS.slice(),minutes:4,r:null,roundNo:0,used:[],netN:6,net:null};
+let S;
+try{S=JSON.parse(localStorage.getItem("ShowLow-v1"))}catch(e){}
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem("ShowLow-v1",JSON.stringify(S))}catch(e){}};
+const go=s=>{S.screen=s;save();render();window.scrollTo(0,0)};
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+let tick=null,msg="";
+
+/* ---------- every-phone mode: the game code decides everything ---------- */
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const sshuf=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const enc=(seed,mask,n)=>{const num=(seed*255+(mask-1))*18+(n-3);return String(num)+num%7};
+function dec(str){
+  const d=toEn(str);if(d.length<2)return null;
+  const num=+d.slice(0,-1);if(num%7!==+d.slice(-1))return null;
+  const n=num%18+3,t=Math.floor(num/18),mask=t%255+1;
+  return {num,n,mask,cats:CATS.filter((c,i)=>mask>>i&1)};
+}
+function deal(g,round){
+  const items=g.cats.flatMap(c=>WORDS[c].map(w=>[c,w]));
+  const k=round-1,cycle=Math.floor(k/items.length);
+  const [cat,word]=sshuf(items,rng(g.num+cycle*7919))[k%items.length];
+  const R=rng(g.num*31+round*1000003);
+  const out=1+Math.floor(R()*g.n);
+  const starter=1+Math.floor(R()*g.n);
+  return {cat,word,out,starter};
+}
+function qOrder(g,round,cycle,len=g.n){
+  const seats=Array.from({length:len},(_,i)=>i+1);
+  const p=sshuf(seats,rng(g.num*17+round*7919+cycle*104729));
+  return p.map((s,i)=>[s,p[(i+1)%p.length]]);
+}
+const STEPS=["البطاقة","الأسئلة","التصويت","الكشف"];
+const stepBar=k=>`<ol class="steps">${STEPS.map((s,i)=>`<li class="${i===k?"on":i<k?"ok":""}">${i+1}. ${s}</li>`).join("")}</ol>`;
+const netMeta=n=>`<div class="meta"><span class="pill">الجولة <b>${n.round}</b></span><span class="pill">أنت رقم <b>${n.seat}</b></span><span class="pill" dir="ltr">${esc(n.code)}</span></div>`;
+/* ---------- live sync through ntfy.sh (works when the page is hosted outside claude.ai) ---------- */
+const TOPIC=c=>"showlow-v2-"+c;
+let ES=null,G=null,live=false,pend=false;
+function disconnect(){if(ES){ES.close();ES=null}live=false}
+function connect(){
+  disconnect();
+  G={names:{},first:{},st:null,stT:-1};
+  let es;
+  try{es=new EventSource(`https://ntfy.sh/${TOPIC(S.net.code)}/sse?since=all`)}catch(e){fail();return}
+  ES=es;
+  const to=setTimeout(()=>{if(!live&&ES===es){disconnect();fail()}},8000);
+  es.addEventListener("open",()=>{
+    if(ES!==es||live)return;clearTimeout(to);live=true;
+    if(S.myName)pub({t:"hi",id:S.myId,name:S.myName});
+    if(S.screen==="conn")S.screen="live";save();soon();
+  });
+  es.onerror=()=>{if(ES===es&&!live){clearTimeout(to);disconnect();fail()}};
+  es.onmessage=e=>{
+    if(ES!==es)return;let d,m;
+    try{d=JSON.parse(e.data);if(d.event!=="message")return;m=JSON.parse(d.message)}catch(x){return}
+    if(m.t==="hi"&&typeof m.id==="string"&&typeof m.name==="string"){G.names[m.id]=m.name.slice(0,20);if(!(m.id in G.first))G.first[m.id]=d.time}
+    if(m.t==="kick"&&typeof m.id==="string")delete G.names[m.id];
+    if(m.t==="st"&&m.s&&Array.isArray(m.s.ids)&&d.time>=G.stT){G.st=m.s;G.stT=d.time}
+    soon();
+  };
+}
+function fail(){if(S.screen==="conn")go("fail")}
+function soon(){if(document.activeElement&&document.activeElement.id==="myname"){pend=true;return}clearTimeout(soon.t);soon.t=setTimeout(()=>{if(S.screen==="live")render()},60)}
+function pub(m){
+  fetch(`https://ntfy.sh/${TOPIC(S.net.code)}`,{method:"POST",body:JSON.stringify(m)})
+  .then(r=>{if(!r.ok)throw r.status}).catch(c=>{msg=c===429?"ضغطتوا كثير، انتظروا شوي وحاولوا":"ما وصل، تأكد من النت وحاول مرة ثانية";render()});
+}
+const setSt=p=>{msg="";S.peek=false;pub({t:"st",s:Object.assign({},G.st,p)})};
+const roster=()=>Object.keys(G.names).sort((a,b)=>(G.first[a]-G.first[b])||(a<b?-1:1));
+const nm=id=>G.names[id]||"لاعب";
+const liveOut=(g,st)=>st.ids[Math.floor(rng(g.num*31+st.round*1000003)()*st.ids.length)];
+const addPts=(sc,ids,v)=>{const o=Object.assign({},sc);ids.forEach(i=>o[i]=(o[i]||0)+v);return o};
+const newLiveRound=()=>setSt({round:((G.st&&G.st.round)||0)+1,ids:roster(),step:0,qc:0,qi:0,acc:null,rv:0,guessed:null,scores:(G.st&&G.st.scores)||{}});
+function createCode(){
+  const mask=CATS.reduce((m,c,i)=>S.cats.includes(c)?m|1<<i:m,0);
+  return enc(Math.floor(Math.random()*1000),mask,S.netN);
+}
+
+/* ---------- one-phone mode ---------- */
+function newRound(){
+  const cat=shuf(S.cats)[0];
+  let pool=WORDS[cat].filter(w=>!S.used.includes(w));
+  if(!pool.length)pool=WORDS[cat];
+  const word=shuf(pool)[0];
+  S.used.push(word);
+  const n=S.players.length;
+  S.r={cat,word,out:Math.floor(Math.random()*n),i:0,flipped:false,order:shuf([...Array(n).keys()]),end:0,accused:null,opts:shuf([word,...shuf(WORDS[cat].filter(w=>w!==word)).slice(0,7)]),guess:null,delta:{}};
+  S.roundNo++;
+  go("pass");
+}
+function finish(){
+  const r=S.r,d={};
+  if(r.accused!==r.out){d[r.out]=3}
+  else{S.players.forEach((p,i)=>{if(i!==r.out)d[i]=1});if(r.guess===r.word)d[r.out]=2}
+  Object.entries(d).forEach(([i,v])=>S.players[i].score+=v);
+  r.delta=d;go("result");
+}
+
+const catChips=()=>`<div class="chips">${CATS.map(c=>`<button class="chip ${S.cats.includes(c)?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>`;
+const card=(flipped,cat,word,isOut)=>`<div class="stage"><div class="card ${flipped?"flip":""}" id="card" role="button" tabindex="0" aria-label="اقلب البطاقة">
+  <div class="face back"><b>اضغط للكشف</b></div>
+  ${flipped?(isOut?`<div class="face front out"><span class="cat">${esc(cat)}</span><div class="word">أنت برّا السالفة!</div><p>جاري الباقين ولا تنكشف</p></div>`
+  :`<div class="face front"><span class="cat">${esc(cat)}</span><div class="word">${esc(word)}</div><p>لا تخلّي أحد يشوف</p></div>`):`<div class="face front"></div>`}
+  </div></div>`;
+
+const V={
+setup(){
+  const head=`<header><h1>مين برّا السالفة؟</h1><p class="sub">كلكم تعرفون الكلمة السرية… إلا واحد. اكشفوه قبل ما يكشفكم.</p></header>
+  <div class="seg"><button data-mode="net" class="${S.mode==="net"?"on":""}">كل واحد بجواله</button><button data-mode="one" class="${S.mode==="one"?"on":""}">جوال واحد للكل</button></div>`;
+  return head+(S.mode==="net"?V.netHome():V.oneHome());
+},
+netHome(){
+  return `<section class="panel"><h2>انضم للعبة</h2><p class="sub">اكتب الكود اللي عطاك إياه صاحب اللعبة</p>
+  <form class="row" id="join"><input type="text" class="code" id="jcode" inputmode="numeric" placeholder="الكود" autocomplete="off" value="${esc(S.lastCode||"")}"><button class="sm" style="background:var(--sun);color:var(--blk);min-height:52px">انضم</button></form>
+  ${msg?`<p class="warn">${esc(msg)}</p>`:""}</section>
+  <section class="panel"><h2>أو أنشئ لعبة جديدة</h2>
+  <div class="row" style="justify-content:space-between"><b>عدد اللاعبين</b>
+  <div class="row"><button class="sm ghost" data-nn="-1">−</button><b style="font-size:22px;min-width:3ch;text-align:center">${S.netN}</b><button class="sm ghost" data-nn="1">+</button></div></div>
+  <b>الفئات</b>${catChips()}
+  <button class="big" id="create" ${S.cats.length?"":"disabled style='opacity:.5'"}>أنشئ كود اللعبة</button></section>
+  <details class="panel rules"><summary>كيف تشتغل؟</summary><ol>
+  <li>واحد ينشئ اللعبة ويقول الكود للباقين.</li>
+  <li>الكل يفتح نفس الرابط ويكتب الكود، وكل واحد يختار رقم مختلف (اجلسوا بدائرة ورقّموا أنفسكم).</li>
+  <li>كل جوال يعرض بطاقة صاحبه: نفس الكلمة للكل إلا واحد «برّا السالفة».</li>
+  <li>اسألوا بعض، وبعدين على العدّ ثلاثة كل واحد يأشّر على المشتبه فيه.</li>
+  <li>اضغطوا «اكشف» لمعرفة مين كان برّا، وبعدها «الجولة التالية» على كل الجوالات.</li></ol></details>`;
+},
+oneHome(){
+  const ok=S.players.length>=3&&S.cats.length>0;
+  return `<section class="panel"><h2>اللاعبين (${S.players.length})</h2>
+  <ul class="plist">${S.players.map((p,i)=>`<li><span>${esc(p.name)}</span><button class="x" data-del="${i}" aria-label="حذف">×</button></li>`).join("")}</ul>
+  <form class="row" id="add"><input type="text" id="pname" placeholder="اسم لاعب جديد" maxlength="20" autocomplete="off"><button class="sm" style="background:var(--sun);color:var(--blk)">أضف</button></form>
+  ${S.players.length<3?`<p class="warn">تحتاجون ٣ لاعبين على الأقل</p>`:""}</section>
+  <section class="panel"><h2>الفئات</h2>${catChips()}</section>
+  <section class="panel"><div class="row" style="justify-content:space-between"><h2>وقت النقاش</h2>
+  <div class="row"><button class="sm ghost" data-min="-1">−</button><b style="font-size:22px;min-width:5ch;text-align:center">${S.minutes} د</b><button class="sm ghost" data-min="1">+</button></div></div></section>
+  <details class="panel rules"><summary>طريقة اللعب</summary><ol>
+  <li>مرّروا الجوال، كل واحد يشوف بطاقته لحاله ويخفيها.</li>
+  <li>الكل ياخذ نفس الكلمة، إلا واحد مكتوب له «أنت برّا السالفة».</li>
+  <li>اسألوا بعض أسئلة عن الكلمة بدون ما تفضحونها. اللي برّا يحاول يجاري.</li>
+  <li>صوّتوا على المشتبه فيه. لو صدتوه: كل واحد +١، وله فرصة يخمّن الكلمة ويكسب +٢. لو ما صدتوه: يكسب +٣.</li></ol></details>
+  <div class="foot"><button class="big" id="start" ${ok?"":"disabled style='opacity:.5'"}>ابدأ الجولة ${S.roundNo?S.roundNo+1:""}</button>
+  ${S.roundNo?`<button class="ghost" id="board">النتائج</button>`:""}</div>`;
+},
+seat(){
+  const g=dec(S.net.code);
+  return `<header><h2>كود اللعبة</h2><p class="sub">قولوه لكل اللاعبين عشان يكتبونه بجوالاتهم</p></header>
+  <div class="bigcode">${esc(S.net.code)}</div>
+  <p class="sub">${g.n} لاعبين · ${esc(g.cats.join("، "))}</p>
+  <section class="panel"><h2>إنت رقم كم؟</h2><p class="sub">اجلسوا بدائرة، وكل واحد يختار رقم ما أحد أخذه.</p>
+  <div class="seats">${Array.from({length:g.n},(_,i)=>`<button data-seat="${i+1}">${i+1}</button>`).join("")}</div></section>
+  <button class="ghost" id="leave">رجوع</button>`;
+},
+ncard(){
+  const n=S.net,g=dec(n.code),d=deal(g,n.round);
+  return `${netMeta(n)}${stepBar(0)}
+  ${card(n.flipped,d.cat,d.word,d.out===n.seat)}
+  <p class="sub" style="text-align:center">${n.flipped?"اضغط على البطاقة عشان تخفيها":`الفئة: <b>${esc(d.cat)}</b> · شوف بطاقتك لحالك وخبّها`}</p>
+  <div class="foot"><button class="big" id="toask">الكل شاف بطاقته؟ نبدأ الأسئلة</button>
+  <div class="row"><button class="ghost sm" data-rd="-1" style="flex:1">الجولة السابقة</button><button class="ghost sm" id="leave" style="flex:1">خروج</button></div></div>`;
+},
+nask(){
+  const n=S.net,g=dec(n.code),d=deal(g,n.round),q=qOrder(g,n.round,n.qc),i=Math.min(n.qi,q.length),done=i>=q.length;
+  const me=s=>s===n.seat?`${s} (أنت)`:s;
+  return `${netMeta(n)}${stepBar(1)}
+  ${done?`<div class="ask">خلصت ${n.qc?"الدورة الثانية":"الدورة"}!<br><span style="font-size:.6em">كل واحد سأل وانسأل</span></div>`
+  :`<p class="sub" style="text-align:center">سؤال ${i+1} من ${q.length}${n.qc?" · الدورة "+(n.qc+1):""} · الفئة: <b>${esc(d.cat)}</b></p>
+  <div class="ask">رقم <b>${me(q[i][0])}</b><br>يسأل رقم <b>${me(q[i][1])}</b></div>`}
+  <ul class="pairs">${q.map((p,k)=>`<li class="${k<i?"done":k===i?"now":""}"><b>${me(p[0])}</b> يسأل <b>${me(p[1])}</b></li>`).join("")}</ul>
+  <div class="foot">${done?`<button class="big" id="tovote">نروح للتصويت</button><button class="ghost" id="qagain">دورة أسئلة ثانية</button>`
+  :`<button class="big" id="qnext">${i+1<q.length?"السؤال اللي بعده":"آخر سؤال، خلصنا"}</button><button class="ghost sm" id="skipq">نروح للتصويت مباشرة</button>`}
+  <div class="row"><button class="ghost sm" id="qback" style="flex:1">${i>0?"السؤال السابق":"رجوع للبطاقة"}</button>${i>0?`<button class="ghost sm" id="tocard" style="flex:1">شوف بطاقتي</button>`:""}</div></div>`;
+},
+nvote(){
+  const n=S.net,g=dec(n.code);
+  return `${netMeta(n)}${stepBar(2)}
+  <header><h2>التصويت</h2><p class="sub">على العدّ ثلاثة، كل واحد يأشّر على اللي يشك فيه. الرقم اللي ياخذ أكثر أصوات هو المتهم.</p></header>
+  <section class="panel"><b>مين المتهم؟</b>
+  <div class="seats">${Array.from({length:g.n},(_,i)=>`<button data-acc2="${i+1}">${i+1}</button>`).join("")}</div></section>
+  <div class="foot"><button class="ghost" id="qagain">تعادل؟ دورة أسئلة ثانية</button><button class="ghost sm" id="toaskback">رجوع للأسئلة</button></div>`;
+},
+nreveal(){
+  const n=S.net,d=deal(dec(n.code),n.round),caught=n.acc===d.out;
+  const word=`<div class="banner"><p>الكلمة كانت</p><h2>${esc(d.word)}</h2><p>${esc(d.cat)}</p></div>`;
+  return `${netMeta(n)}${stepBar(3)}
+  <div class="banner"><p>اتّهمتوا</p><h2>رقم ${n.acc}${n.acc===n.seat?" (أنت)":""}</h2></div>
+  ${n.rv===0?`<button class="big" id="rvnext">اكشف مين برّا السالفة</button><button class="ghost sm" id="tovote">رجوع للتصويت</button>`
+  :`<div class="banner"><p>اللي كان برّا السالفة</p><div style="font:700 96px/1 'Reem Kufi',sans-serif;color:var(--bg)">${d.out}</div><h2>${caught?"صدتوه!":"غلط! هرب منكم"}${d.out===n.seat?" (أنت!)":""}</h2>
+  <p>${caught?"كل واحد غيره +١":"رقم "+d.out+" ياخذ +٣"}</p></div>
+  ${caught&&n.rv===1?`<section class="panel"><h2>فرصة أخيرة لرقم ${d.out}</h2><p class="sub">يقول الكلمة بصوت عالي، لو عرفها ياخذ +٢</p></section><button class="big" id="rvnext">اكشف الكلمة</button>`
+  :word+`<button class="big" data-rd="1">الجولة التالية</button>`}`}`;
+},
+conn(){return `<div class="banner"><h2>يتصل باللعبة…</h2><p>الكود <b dir="ltr">${esc(S.net.code)}</b></p></div><button class="ghost" id="leave">إلغاء</button>`},
+fail(){
+  return `<div class="banner"><h2>ما قدرنا نتصل</h2><p>تأكد من النت وحاول مرة ثانية. وإذا كنتم فاتحين اللعبة من رابط claude.ai، المزامنة ما تشتغل فيه.</p></div>
+  <button class="big" id="retry">حاول مرة ثانية</button>
+  <button class="ghost" id="nums">نلعب بالأرقام بدون أسماء</button><p class="sub">انتبهوا: لازم الكل يلعب بنفس الطريقة، يا كلكم بالأسماء يا كلكم بالأرقام.</p>
+  <button class="ghost sm" id="leave">رجوع</button>`;
+},
+live(){
+  const st=G.st;
+  if(!S.myName||S.view==="lobby"||!st)return V.lobby();
+  const g=dec(S.net.code),d=deal(g,st.round),out=liveOut(g,st),inGame=st.ids.includes(S.myId),me=id=>esc(nm(id))+(id===S.myId?" (أنت)":"");
+  const top=`<div class="meta"><span class="pill">الجولة <b>${st.round}</b></span><button class="pill ghost sm" id="editname" style="border:0">${esc(S.myName)} · تعديل</button></div>${stepBar(st.step)}${msg?`<p class="warn">${esc(msg)}</p>`:""}`;
+  if(S.peek&&st.step===1&&inGame)return top+card(true,d.cat,d.word,out===S.myId)+`<button class="big" id="lunpeek">خبّها، رجوع للأسئلة</button>`;
+  if(st.step===0){
+    if(!inGame)return top+`<div class="banner"><h2>الجولة بدأت قبل ما تدخل</h2><p>تفرّج هالجولة، وتدخل معهم الجولة الجاية.</p></div><button class="ghost" id="toask">الكل شاف بطاقته؟ نبدأ الأسئلة</button>`;
+    return top+card(S.flipL,d.cat,d.word,out===S.myId)+`<p class="sub" style="text-align:center">${S.flipL?"اضغط على البطاقة عشان تخفيها":`الفئة: <b>${esc(d.cat)}</b> · شوف بطاقتك لحالك وخبّها`}</p>
+    <button class="big" id="toask">الكل شاف بطاقته؟ نبدأ الأسئلة</button>`;
+  }
+  if(st.step===1){
+    const q=qOrder(g,st.round,st.qc,st.ids.length).map(p=>[st.ids[p[0]-1],st.ids[p[1]-1]]),i=Math.min(st.qi||0,q.length),done=i>=q.length;
+    return top+(done?`<div class="ask">خلصت الأسئلة!<br><span style="font-size:.6em">كل واحد سأل وانسأل</span></div>`
+    :`<p class="sub" style="text-align:center">سؤال ${i+1} من ${q.length}${st.qc?" · الدورة "+(st.qc+1):""} · الفئة: <b>${esc(d.cat)}</b></p><div class="ask"><b>${me(q[i][0])}</b><br>يسأل <b>${me(q[i][1])}</b></div>`)+
+    `<ul class="pairs">${q.map((p,k)=>`<li class="${k<i?"done":k===i?"now":""}"><b>${me(p[0])}</b> يسأل <b>${me(p[1])}</b></li>`).join("")}</ul>
+    <div class="foot">${done?`<button class="big" id="lvote">نروح للتصويت</button><button class="ghost" id="lagain">دورة أسئلة ثانية</button>`
+    :`<button class="big" id="lqnext">${i+1<q.length?"السؤال اللي بعده":"آخر سؤال، خلصنا"}</button><button class="ghost sm" id="lvote">نروح للتصويت مباشرة</button>`}
+    <div class="row">${i>0?`<button class="ghost sm" id="lqback" style="flex:1">السؤال السابق</button>`:""}<button class="ghost sm" id="lcard" style="flex:1">شوف بطاقتي</button></div></div>`;
+  }
+  if(st.step===2)return top+`<header><h2>التصويت</h2><p class="sub">على العدّ ثلاثة كل واحد يأشّر على اللي يشك فيه، واللي ياخذ أكثر أصوات اضغطوا اسمه.</p></header>
+    <div class="grid">${st.ids.map(id=>`<button data-lacc="${esc(id)}">${me(id)}</button>`).join("")}</div>
+    <div class="foot"><button class="ghost" id="lagain">تعادل؟ دورة أسئلة ثانية</button><button class="ghost sm" id="lback1">رجوع للأسئلة</button></div>`;
+  const caught=st.acc===out;
+  const word=`<div class="banner"><p>الكلمة كانت</p><h2>${esc(d.word)}</h2><p>${esc(d.cat)}</p></div>`;
+  return top+`<div class="banner"><p>اتّهمتوا</p><h2>${me(st.acc)}</h2></div>`+
+  (st.rv===0?`<button class="big" id="lrv">اكشف مين برّا السالفة</button><button class="ghost sm" id="lvote">رجوع للتصويت</button>`
+  :`<div class="banner"><p>اللي كان برّا السالفة</p><h2 style="font-size:40px">${me(out)}</h2><p><b>${caught?"صدتوه!":"غلط! هرب منكم وياخذ +٣"}</b></p></div>`+
+  (st.rv===1?`<section class="panel"><h2>فرصة أخيرة لـ ${me(out)}</h2><p class="sub">يقول الكلمة بصوت عالي، وبعدين اضغطوا وش صار:</p>
+  <div class="row"><button class="big" data-lg="1" style="flex:1;width:auto">عرفها (+٢)</button><button class="big ghost" data-lg="0" style="flex:1;width:auto;color:var(--ink)">ما عرفها</button></div></section>`
+  :word+(caught?`<p style="text-align:center"><b>${st.guessed?"وعرف الكلمة!":"وما عرف الكلمة"}</b></p>`:"")+V.lboard(st)+`<button class="big" id="lnext">الجولة التالية</button>`));
+},
+lboard(st){
+  const ids=[...new Set([...roster(),...Object.keys(st.scores||{})])].sort((a,b)=>((st.scores||{})[b]||0)-((st.scores||{})[a]||0));
+  return `<ol class="score">${ids.map((id,k)=>`<li class="${k===0&&(st.scores||{})[id]?"first":""}"><span class="n">${k+1}</span><b>${esc(nm(id))}${id===S.myId?" (أنت)":""}</b><span></span><span class="n">${(st.scores||{})[id]||0}</span></li>`).join("")}</ol>`;
+},
+lobby(){
+  const r=roster(),st=G.st;
+  return `<header><h2>كود اللعبة</h2><p class="sub">قولوه للباقين عشان يدخلون من جوالاتهم</p></header>
+  <div class="bigcode">${esc(S.net.code)}</div>
+  <section class="panel"><h2>اسمك</h2><form class="row" id="nameform"><input type="text" id="myname" maxlength="20" placeholder="اكتب اسمك أو لقبك" autocomplete="off" value="${esc(S.myName||"")}"><button class="sm" style="background:var(--sun);color:var(--blk)">${S.myName?"حفظ":"دخول"}</button></form></section>
+  <section class="panel"><h2>اللاعبين (${r.length})</h2>
+  ${r.length?`<ul class="plist">${r.map(id=>`<li><span>${esc(nm(id))}${id===S.myId?" (أنت)":""}</span>${id===S.myId?"":`<button class="x" style="width:auto;padding:0 10px;font-size:15px" data-kick="${esc(id)}" aria-label="حذف">×</button>`}</li>`).join("")}</ul>`:`<p class="sub">ما أحد دخل للحين</p>`}</section>
+  ${msg?`<p class="warn">${esc(msg)}</p>`:""}
+  <div class="foot">${st?(S.myName?`<button class="big" id="lresume">رجوع للعبة</button>`:"")
+  :`<button class="big" id="lstart" ${r.length>=3&&S.myName?"":"disabled style='opacity:.5'"}>ابدأ اللعبة</button>${r.length<3?`<p class="sub" style="text-align:center">تحتاجون ٣ لاعبين على الأقل</p>`:""}`}
+  <button class="ghost sm" id="leave">خروج</button></div>`;
+},
+pass(){
+  const r=S.r,p=S.players[r.order[r.i]];
+  return `<p class="sub">بطاقة ${r.i+1} من ${S.players.length}</p>
+  <div class="hand">${r.flipped?esc(p.name):`سلّم الجوال لـ <span style="color:var(--sun)">${esc(p.name)}</span>`}</div>
+  ${card(r.flipped,r.cat,r.word,r.order[r.i]===r.out)}
+  <div class="foot">${r.flipped?`<button class="big" id="hide">خبّيتها، ${r.i+1<S.players.length?"اللي بعده":"يلا نبدأ"}</button>`:`<p class="sub" style="text-align:center">الفئة للكل: <b>${esc(r.cat)}</b></p>`}</div>`;
+},
+discuss(){
+  const r=S.r,ord=r.order.map(i=>S.players[i].name);
+  return `<header><h2>وقت الأسئلة</h2><p class="sub">الفئة: <b>${esc(r.cat)}</b>. كل واحد يسأل اللي بعده سؤال عن الكلمة.</p></header>
+  <div class="timer" id="t">--:--</div>
+  <ul class="pairs">${ord.map((n,i)=>`<li><b>${esc(n)}</b> يسأل <b>${esc(ord[(i+1)%ord.length])}</b></li>`).join("")}</ul>
+  <div class="foot"><button class="big" id="tovote">نصوّت الحين</button><button class="ghost sm" id="more">+١ دقيقة</button></div>`;
+},
+vote(){
+  return `<header><h2>مين برّا السالفة؟</h2><p class="sub">اتفقوا على واحد واضغطوا على اسمه.</p></header>
+  <div class="grid">${S.players.map((p,i)=>`<button data-acc="${i}">${esc(p.name)}</button>`).join("")}</div>`;
+},
+reveal(){
+  const r=S.r,caught=r.accused===r.out,o=esc(S.players[r.out].name);
+  return `<div class="banner"><p>اتّهمتوا ${esc(S.players[r.accused].name)}…</p><h2>${caught?"صدتوه!":"غلط! هرب منكم"}</h2><p>اللي برّا السالفة: <b>${o}</b></p></div>
+  ${caught?`<section class="panel"><h2>${o}، عندك فرصة أخيرة</h2><p class="sub">خمّن الكلمة السرية وتاخذ نقطتين</p>
+  <div class="grid">${r.opts.map(w=>`<button data-g="${esc(w)}">${esc(w)}</button>`).join("")}</div></section>`
+  :`<div class="banner"><p>الكلمة كانت</p><h2>${esc(r.word)}</h2></div><button class="big" id="fin">النتائج</button>`}`;
+},
+result(){
+  const r=S.r;
+  const m=r.accused!==r.out?`${esc(S.players[r.out].name)} خدعكم وكسب ٣ نقاط`:r.guess===r.word?`صدتوه، بس عرف الكلمة!`:`صدتوه وما عرف الكلمة`;
+  return `<div class="banner"><p>الكلمة: <b>${esc(r.word)}</b>${r.guess&&r.guess!==r.word?` · خمّن «${esc(r.guess)}»`:""}</p><h2>${m}</h2></div>`+V.board(true);
+},
+board(inner){
+  const ranked=S.players.map((p,i)=>({...p,i})).sort((a,b)=>b.score-a.score);
+  const d=(S.r&&S.screen==="result")?S.r.delta:{};
+  return `${inner?"":`<h2>النتائج بعد ${S.roundNo} ${S.roundNo>2&&S.roundNo<11?"جولات":"جولة"}</h2>`}
+  <ol class="score">${ranked.map((p,k)=>`<li class="${k===0&&p.score>0?"first":""}"><span class="n">${k+1}</span><b>${esc(p.name)}</b><span class="d">${d[p.i]?"+"+d[p.i]:""}</span><span class="n">${p.score}</span></li>`).join("")}</ol>
+  <div class="foot"><button class="big" id="start">الجولة التالية</button><button class="ghost" id="edit">تعديل اللاعبين والفئات</button>
+  ${inner?"":`<button class="ghost sm" id="reset">تصفير النقاط</button>`}</div>`;
+}
+};
+
+function startTimer(){
+  clearInterval(tick);
+  const el=document.getElementById("t");
+  const f=()=>{const s=Math.max(0,Math.round((S.r.end-Date.now())/1000));el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;el.classList.toggle("low",s<=30);if(!s){el.textContent="خلص الوقت!";clearInterval(tick)}};
+  f();tick=setInterval(f,500);
+}
+
+function render(){
+  clearInterval(tick);
+  if(S.screen==="live"&&!G)S.screen="conn";
+  const netScreens=["seat","ncard","nask","nvote","nreveal","conn","fail","live"],oneScreens=["pass","discuss","vote","reveal","result"];
+  if(!V[S.screen]||(netScreens.includes(S.screen)&&!(S.net&&dec(S.net.code)))||(oneScreens.includes(S.screen)&&!S.r))S.screen="setup";
+  app.innerHTML=V[S.screen]();
+  if(S.screen==="discuss")startTimer();
+}
+
+app.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(e.target.id==="add"){const i=document.getElementById("pname"),v=i.value.trim();if(v&&S.players.length<20){S.players.push({name:v,score:0});save();render();document.getElementById("pname").focus()}}
+  if(e.target.id==="join"){const c=toEn(document.getElementById("jcode").value);if(!dec(c)){msg="الكود غلط، تأكد منه";render();return}msg="";S.lastCode=c;startNet(c)}
+  if(e.target.id==="nameform"){const v=document.getElementById("myname").value.trim().slice(0,20);if(!v)return;S.myName=v;S.view=null;msg="";save();pub({t:"hi",id:S.myId,name:v});pend=false;document.activeElement.blur();render()}
+});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button,#card");if(!b)return;const ds=b.dataset,r=S.r,n=S.net;
+  if(ds.mode){S.mode=ds.mode;msg="";save();render()}
+  else if(ds.del){S.players.splice(+ds.del,1);save();render()}
+  else if(ds.cat){const c=ds.cat;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):[...S.cats,c];save();render()}
+  else if(ds.min){S.minutes=Math.min(15,Math.max(1,S.minutes+ +ds.min));save();render()}
+  else if(ds.nn){S.netN=Math.min(20,Math.max(3,S.netN+ +ds.nn));save();render()}
+  else if(b.id==="create"){const c=createCode();S.lastCode=c;startNet(c)}
+  else if(b.id==="retry"){go("conn");connect()}
+  else if(b.id==="nums"){disconnect();go("seat")}
+  else if(b.id==="editname"){S.view="lobby";render()}
+  else if(b.id==="lresume"){S.view=null;render()}
+  else if(b.id==="lstart"||b.id==="lnext"){S.flipL=false;newLiveRound()}
+  else if(b.id==="lcard"){S.peek=true;render()}
+  else if(b.id==="lunpeek"){S.peek=false;render()}
+  else if(ds.kick){if(b.dataset.sure){pub({t:"kick",id:ds.kick})}else{b.dataset.sure=1;b.textContent="متأكد؟"}}
+  else if(S.screen==="live"&&b.id==="toask"){S.flipL=false;setSt({step:1})}
+  else if(b.id==="lqnext"||b.id==="lqback"){setSt({qi:Math.max(0,(G.st.qi||0)+(b.id==="lqnext"?1:-1))})}
+  else if(b.id==="lagain"){setSt({step:1,qi:0,qc:(G.st.qc||0)+1})}
+  else if(b.id==="lvote"){setSt({step:2,rv:0})}
+  else if(b.id==="lback1"){setSt({step:1})}
+  else if(ds.lacc){setSt({step:3,acc:ds.lacc,rv:0,guessed:null})}
+  else if(b.id==="lrv"){const st=G.st,out=liveOut(dec(S.net.code),st);setSt(st.acc===out?{rv:1}:{rv:2,scores:addPts(st.scores,[out],3)})}
+  else if(ds.lg){const st=G.st,out=liveOut(dec(S.net.code),st),gs=ds.lg==="1";let sc=addPts(st.scores,st.ids.filter(i=>i!==out),1);if(gs)sc=addPts(sc,[out],2);setSt({rv:2,guessed:gs,scores:sc})}
+  else if(b.id==="card"&&S.screen==="live"){S.flipL=!S.flipL;render()}
+  else if(ds.seat){n.seat=+ds.seat;n.flipped=false;go("ncard")}
+  else if(ds.rd){n.round=Math.max(1,n.round+ +ds.rd);Object.assign(n,{flipped:false,qi:0,qc:0,acc:0,rv:0});go("ncard")}
+  else if(b.id==="toask"){n.flipped=false;n.qi=n.qi||0;n.qc=n.qc||0;go("nask")}
+  else if(b.id==="qnext"){n.qi++;go("nask")}
+  else if(b.id==="qback"){if(n.qi>0){n.qi--;go("nask")}else go("ncard")}
+  else if(b.id==="tocard")go("ncard");
+  else if(b.id==="qagain"){n.qc=(n.qc||0)+1;n.qi=0;go("nask")}
+  else if(b.id==="skipq")go("nvote");
+  else if(b.id==="toaskback")go("nask");
+  else if(ds.acc2){n.acc=+ds.acc2;n.rv=0;go("nreveal")}
+  else if(b.id==="rvnext"){n.rv=(n.rv||0)+1;go("nreveal")}
+  else if(b.id==="leave"){disconnect();G=null;S.net=null;S.view=null;go("setup")}
+  else if(b.id==="card"&&S.screen==="ncard"){n.flipped=!n.flipped;n.sure=false;save();render()}
+  else if(b.id==="start")newRound();
+  else if(b.id==="board")go("board");
+  else if(b.id==="edit")go("setup");
+  else if(b.id==="reset"){if(ds.sure){S.players.forEach(p=>p.score=0);S.roundNo=0;S.r=null;go("setup")}else{ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}}
+  else if(b.id==="card"&&!r.flipped){r.flipped=true;save();render()}
+  else if(b.id==="hide"){r.flipped=false;r.i++;if(r.i>=S.players.length){r.end=Date.now()+S.minutes*60000;go("discuss")}else{save();render()}}
+  else if(b.id==="more"){r.end=Math.max(r.end,Date.now())+60000;save();startTimer()}
+  else if(b.id==="tovote")go(S.screen.startsWith("n")?"nvote":"vote");
+  else if(ds.acc){r.accused=+ds.acc;go("reveal")}
+  else if(ds.g&&!r.guess){r.guess=ds.g;app.querySelectorAll("[data-g]").forEach(x=>{x.classList.add(x.dataset.g===r.word?"right":"wrong")});setTimeout(finish,1400)}
+  else if(b.id==="fin")finish();
+});
+function startNet(c){S.net={code:c,seat:0,round:1,flipped:false};S.view=null;S.flipL=false;go("conn");connect()}
+app.addEventListener("focusout",e=>{if(e.target.id==="myname"&&pend){pend=false;setTimeout(()=>{if(S.screen==="live"&&document.activeElement?.id!=="myname")render()},150)}});
+app.addEventListener("keydown",e=>{if(e.target.id==="card"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click()}});
+
+const boot=d=>{
+  S=Object.assign({},DEF,S||{},d&&d.players?d:{});
+  if(!S.myId)S.myId="p"+Math.random().toString(36).slice(2,10);
+  if(S.net&&["conn","live"].includes(S.screen)){S.screen="conn";render();connect()}else render();
+};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
