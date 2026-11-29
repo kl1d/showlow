@@ -12,7 +12,8 @@
   const local = /^(localhost|127\.0\.0\.1|\d+\.\d+\.\d+\.\d+)$/.test(location.hostname) || location.protocol === "file:";
   if (local || /[?&]adpreview\b/.test(location.search)) {
     boxes.forEach(box => {
-      box.innerHTML = '<div style="height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed rgba(255,255,255,.3);border-radius:12px;color:var(--mut);font-size:14px"><b>إعلان</b><span dir="ltr" style="font-size:12px;opacity:.7">ad preview · 100px tall</span></div>';
+      const h = +box.dataset.h || 100;
+      box.innerHTML = '<div style="height:' + h + 'px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed rgba(255,255,255,.3);border-radius:12px;color:var(--mut);font-size:14px"><b>إعلان</b><span dir="ltr" style="font-size:12px;opacity:.7">ad preview · ' + h + 'px tall</span></div>';
       box.hidden = false;
     });
     return;
@@ -26,8 +27,8 @@
     ins.style.display = "block";
     ins.setAttribute("data-ad-client", AD_CLIENT);
     ins.setAttribute("data-ad-slot", AD_SLOT);
-    ins.setAttribute("data-ad-format", "horizontal");
-    ins.setAttribute("data-full-width-responsive", "true");
+    if (box.dataset.h) ins.style.height = box.dataset.h + "px";   /* fixed-height banner (e.g. 60px in the solo game) */
+    else { ins.setAttribute("data-ad-format", "horizontal"); ins.setAttribute("data-full-width-responsive", "true"); }
     box.appendChild(ins);
     box.hidden = false;
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
