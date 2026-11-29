@@ -92,3 +92,9 @@ button:disabled{opacity:.5}
 @media(prefers-reduced-motion:reduce){.card,.sheetp,html,body{transition:none;animation:none}}
 @media(max-height:700px){h1{font-size:34px}h2{font-size:21px}.panel{padding:12px;gap:9px}.big{min-height:52px;font-size:18px}.bigcode{font-size:38px;padding:9px}.steps li{font-size:12px}}
 @media(max-width:360px){body{font-size:16px}}
+
+/* slim support strip at the top of every page */
+.pin{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 12px;background:rgba(0,0,0,.18)}
+.pin a{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:800;text-decoration:none;color:var(--mut);background:rgba(0,0,0,.18)}
+.pin a.kofi{padding:0;background:none;border-radius:7px;overflow:hidden}
+.pin a.kofi img{height:28px!important;width:auto;display:block}

@@ -139,12 +139,22 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 @media(max-height:700px){h1{font-size:34px}h2{font-size:22px}.panel{padding:13px;gap:10px}.big{min-height:54px;font-size:19px}.bigcode{font-size:40px;padding:10px}.steps li{font-size:12px}}
 @media(max-width:360px){body{font-size:16px}.chip{padding:6px 11px}.seg button{font-size:15px}}
+/* slim support strip at the top of every page */
+.pin{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 12px;background:rgba(0,0,0,.18)}
+.pin a{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:800;text-decoration:none;color:var(--mut);background:rgba(0,0,0,.18)}
+.pin a.kofi{padding:0;background:none;border-radius:7px;overflow:hidden}
+.pin a.kofi img{height:28px!important;width:auto;display:block}
 </style>
 
 </head>
 <body>
 <div id="root">
 <div class="sadu"></div>
+<nav class="pin" aria-label="دعم">
+<a href="https://ko-fi.com/P5E52BHR44" target="_blank" rel="noopener" class="kofi"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="30" style="height:30px;border:0;display:block"></a>
+<a href="https://github.com/kl1d/showlow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg>نجمة</a>
+<a href="https://kl1d.me" dir="ltr">kl1d.me</a>
+</nav>
 <div class="bar"><a class="home" href="./">‹ الألعاب</a><button id="scoreBtn" class="scoreBtn" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 13h4v4h-4zM7 19h10v2H7z" fill="currentColor"/></svg>النقاط</button><button id="menuBtn" aria-label="القائمة"><span class="burger"></span>القائمة</button></div>
 <main id="app"></main>
 </div>
