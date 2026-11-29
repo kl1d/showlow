@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#150c0a">
+<meta name="theme-color" content="#1e4a38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,14 +14,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css">
 <style>
+/* camp theme: Show Low pine forest. Day = pine green with campfire ember, night = near-black forest */
+:root{--bg:#1e4a38;--bg2:#163a2b;--ink:#f4efe4;--card:#f4efe4;--cink:#14201a;--sun:#ff8a3d;--blk:#0b1712;--mut:#cfe0d4;--ok:#7fd49b}
+:root.night{--bg:#0a1410;--bg2:#13241c;--mut:#a9bfb1}
+.sadu{height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M10 4 L18 30 H2 Z M30 0 L40 30 H20 Z M50 6 L57 30 H43 Z' fill='%230b1712'/%3E%3C/svg%3E") 0 100%/60px 30px repeat-x,linear-gradient(to bottom,#ff8a3d,#ffb36b);padding-top:env(safe-area-inset-top,0px)}
+:root.night .sadu{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M10 4 L18 30 H2 Z M30 0 L40 30 H20 Z M50 6 L57 30 H43 Z' fill='%230b1712'/%3E%3C/svg%3E") 0 100%/60px 30px repeat-x,linear-gradient(to bottom,#13241c,#2a4a3a)}
+.banner h2,:root.night .banner h2{color:#1e4a38}
+.back{background:#0b1712}
+.back::before{background:conic-gradient(from 45deg,#1e4a38 25%,transparent 0 50%,#1e4a38 0 75%,transparent 0) 0 0/34px 34px;opacity:.9}
+.back b{background:#0b1712;color:#ff8a3d}
+.pt{color:#1e4a38}
+.moon{box-shadow:inset -14px 6px 0 #c9b48c,0 0 40px rgba(243,230,200,.35)}
+.result.good{color:#0b1712}
 .role{color:var(--card)}
 .role svg{width:38%;height:auto}
 .role .rn{font:700 clamp(28px,9vw,40px)/1.15 "Reem Kufi",sans-serif}
 .role p{font-size:15px;line-height:1.5}
-.role.wolf{background:#16100c;color:#f5b301;border:3px solid #f5b301}
-.role.guard{background:#1f5c46}
+.role.wolf{background:#0b1712;color:#ff8a3d;border:3px solid #ff8a3d}
+.role.guard{background:#2b5f8a}
 .role.tracker{background:#7a4a12}
-.role.folk{background:#9e2219}
+.role.folk{background:#8a5a2b}
 .mates{background:rgba(255,255,255,.12);border-radius:10px;padding:4px 10px;font-size:14px}
 .moon{width:64px;height:64px;border-radius:50%;background:#f3e6c8;box-shadow:inset -14px 6px 0 #c9b48c;margin:0 auto}
 .news{font:700 clamp(24px,7.5vw,34px)/1.3 "Reem Kufi",sans-serif}
@@ -111,7 +123,7 @@ const ICON={
 wolf:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 8 L24 25 L40 25 L52 8 L54 33 Q54 50 32 58 Q10 50 10 33 Z" fill="currentColor"/><path d="M24 44 Q32 50 40 44 L32 52 Z" fill="#16100c"/><circle cx="23" cy="35" r="3.4" fill="#16100c"/><circle cx="41" cy="35" r="3.4" fill="#16100c"/></svg>`,
 guard:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 L55 13 V30 Q55 49 32 59 Q9 49 9 30 V13 Z" fill="currentColor"/><path d="M32 14 V50 Q46 43 46 30 V19 Z" fill="#1f5c46" opacity=".35"/></svg>`,
 tracker:`<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><ellipse cx="22" cy="40" rx="7" ry="10"/><circle cx="14" cy="26" r="3"/><circle cx="20" cy="23" r="3"/><circle cx="27" cy="24" r="3"/><ellipse cx="44" cy="26" rx="7" ry="10"/><circle cx="36" cy="12" r="3"/><circle cx="42" cy="9" r="3"/><circle cx="49" cy="10" r="3"/></g></svg>`,
-folk:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54 L32 10 L60 54 Z" fill="currentColor"/><path d="M32 54 L23 54 L32 30 L41 54 Z" fill="#9e2219"/><path d="M32 10 L32 4" stroke="currentColor" stroke-width="3"/></svg>`
+folk:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54 L32 10 L60 54 Z" fill="currentColor"/><path d="M32 54 L23 54 L32 30 L41 54 Z" fill="#0b1712"/><path d="M32 10 L32 4" stroke="currentColor" stroke-width="3"/></svg>`
 };
 const ROLE={
 wolf:{n:"ذيب",d:"كل ليلة تختارون أنت وربعك واحد تطلّعونه. بالنهار تظاهر إنك من أهل المخيم."},
@@ -217,6 +229,7 @@ live(){
   if(!S.myName||S.view==="lobby"||!st)return V.lobby();
   const R=rolesOf(st),mine=R[S.myId],inGame=st.ids.includes(S.myId),isAlive=inGame&&alive(st).includes(S.myId);
   document.documentElement.classList.toggle("night",st.phase==="night");
+  {const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=st.phase==="night"?"#0a1410":"#1e4a38"}
   if(live&&!G.names[S.myId]&&Date.now()-lastHi>8000){lastHi=Date.now();pub({t:"hi",id:S.myId,name:S.myName})}
   if(live&&st.ids.some(i=>!G.names[i]))ping();
   const k={roles:0,night:1,day:2,vote:3,elim:3,over:3}[st.phase];
@@ -259,7 +272,7 @@ live(){
 
   const news=st.news||{};
   if(st.phase==="day"){
-    const line=!news.victim?`ليلة هادية، الذيابة ما قدروا يختارون أحد`:news.saved?`الذيابة هجموا على أحد، بس الحارس أنقذه! ما طلع أحد`:`الذيابة أكلوا <b style="color:#9e2219">${me(news.victim)}</b>`;
+    const line=!news.victim?`ليلة هادية، الذيابة ما قدروا يختارون أحد`:news.saved?`الذيابة هجموا على أحد، بس الحارس أنقذه! ما طلع أحد`:`الذيابة أكلوا <b style="color:#c2410c">${me(news.victim)}</b>`;
     return top+`<div class="banner"><p>صباح الخير يا أهل المخيم</p><div class="news">${line}</div>${news.victim&&!news.saved?`<p>كان: <b>${ROLE[R[news.victim]].n}</b></p>`:""}</div>
     <section class="panel"><b>اللي باقين (${alive(st).length})</b><div class="chips">${st.ids.map(i=>`<span class="vchip ${alive(st).includes(i)?"on":"dead"}">${me(i)}</span>`).join("")}</div></section>
     <p class="sub">ناقشوا: مين تشكّون إنه ذيب؟ وبعدين صوّتوا.</p>${isAlive?"":deadList()}
