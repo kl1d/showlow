@@ -163,6 +163,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <ul class="ptlist">
 <li><span class="pt">+١</span><span>لكل واحد صوّت على اللي برّا السالفة</span></li>
 <li><span class="pt">+٣</span><span>للي برّا لو هرب، يعني المتهم طلع غلط</span></li>
+<li><span class="pt">+١</span><span>للي برّا لو انصاد بس مو الكل صوّت عليه</span></li>
 <li><span class="pt">+٢</span><span>للي برّا لو انصاد بس عرف الكلمة</span></li>
 <li><span class="pt">٠</span><span>اللي صوّت غلط ما ياخذ شي</span></li>
 </ul>
@@ -266,11 +267,11 @@ const nm=id=>G.names[id]||"لاعب";
 const liveOut=(g,st)=>st.ids[Math.floor(rng(g.num*31+st.round*1000003)()*st.ids.length)];
 const addPts=(sc,ids,v)=>{const o=Object.assign({},sc);ids.forEach(i=>o[i]=(o[i]||0)+v);return o};
 const curVotes=st=>{const raw=G.votes[st.round+"-"+(st.vn||0)]||{},o={};for(const v in raw)if(st.ids.includes(v)&&st.ids.includes(raw[v])&&v!==raw[v])o[v]=raw[v];return o};
-/* scoring: +1 for every player who voted for the outsider; outsider +3 if not caught, +2 if caught but guesses the word */
+/* scoring: +1 for every player who voted for the outsider; outsider +3 if not caught; if caught: +1 when not everyone voted for them, +2 more if they guess the word */
 function award(st,out,guessed){
   const right=Object.keys(st.votes||{}).filter(v=>st.votes[v]===out&&v!==out),delta={};
   right.forEach(v=>delta[v]=1);
-  if(st.acc!==out)delta[out]=3;else if(guessed)delta[out]=2;
+  if(st.acc!==out)delta[out]=3;else{const x=(right.length<st.ids.length-1?1:0)+(guessed?2:0);if(x)delta[out]=x}
   const scores=Object.assign({},st.scores);for(const i in delta)scores[i]=(scores[i]||0)+delta[i];
   return {scores,delta};
 }
@@ -433,10 +434,10 @@ live(){
   const word=`<div class="banner"><p>الكلمة كانت <b style="font:700 26px 'Reem Kufi',sans-serif;color:var(--bg)">${esc(d.word)}</b></p>${caught?`<p><b>${st.guessed?"وعرفها!":"وما عرفها"}</b></p>`:""}</div>`;
   return top+(st.rv===0?`<div class="banner"><p>اتّهمتوا</p><h2>${me(st.acc)}</h2></div>`:"")+
   (st.rv===0?`<div class="foot"><button class="big" id="lrv">اكشف مين برّا السالفة</button><button class="ghost sm" id="lvote">رجوع للتصويت</button></div>`
-  :`<div class="banner"><p>اللي كان برّا السالفة</p><h2 style="font-size:clamp(28px,9vw,40px)">${me(out)}</h2><p><b>${caught?"صدتوه!":`غلط! اتّهمتوا ${me(st.acc)}، وهو هرب وياخذ +٣`}</b></p></div>${st.votes&&Object.keys(st.votes).length?`<section class="panel"><b>مين صوّت على مين</b><div class="chips">${Object.keys(st.votes).map(v=>`<span class="vchip ${st.votes[v]===out?"on":""}">${esc(nm(v))} ← ${esc(nm(st.votes[v]))}${st.votes[v]===out?" ✓":""}</span>`).join("")}</div></section>`:""}`+
+  :`<div class="banner"><p>اللي كان برّا السالفة</p><h2 style="font-size:clamp(28px,9vw,40px)">${me(out)}</h2><p><b>${caught?(Object.keys(st.votes||{}).filter(v=>st.votes[v]===out).length<st.ids.length-1?"صدتوه! بس مو الكل صوّت عليه، ياخذ +١":"صدتوه! والكل صوّت عليه"):`غلط! اتّهمتوا ${me(st.acc)}، وهو هرب وياخذ +٣`}</b></p></div>${st.votes&&Object.keys(st.votes).length?`<section class="panel"><b>مين صوّت على مين</b><div class="chips">${Object.keys(st.votes).map(v=>`<span class="vchip ${st.votes[v]===out?"on":""}">${esc(nm(v))} ← ${esc(nm(st.votes[v]))}${st.votes[v]===out?" ✓":""}</span>`).join("")}</div></section>`:""}`+
   (st.rv===1?`<section class="panel"><h2>فرصة أخيرة لـ ${me(out)}</h2><p class="sub">يقول الكلمة بصوت عالي، وبعدين اضغطوا وش صار:</p></section>
   <div class="foot"><div class="row"><button class="big" data-lg="1">عرفها (+٢)</button><button class="big ghost" data-lg="0" style="color:var(--ink)">ما عرفها</button></div></div>`
-  :word+V.lboard(st)+`<p class="sub" style="font-size:14px">النقاط: كل واحد صوّت صح +١ · اللي برّا لو هرب +٣ · لو انصاد وعرف الكلمة +٢</p><div class="foot"><button class="big" id="lnext">الجولة التالية</button></div>`));
+  :word+V.lboard(st)+`<p class="sub" style="font-size:14px">النقاط: كل واحد صوّت صح +١ · اللي برّا لو هرب +٣ · لو انصاد ومو الكل صوّت عليه +١ · لو عرف الكلمة +٢</p><div class="foot"><button class="big" id="lnext">الجولة التالية</button></div>`));
 },
 lboard(st){
   const ids=[...new Set([...roster(),...Object.keys(st.scores||{})])].sort((a,b)=>((st.scores||{})[b]||0)-((st.scores||{})[a]||0));
