@@ -155,6 +155,7 @@ function connect(){
       if(SY!==sy)return;const str=v=>typeof v==="string";
       if(p[0]==="p"&&str(p[1])){if(m&&str(m.name)){G.names[p[1]]=m.name.slice(0,20);G.first[p[1]]=+m.t||0}else delete G.names[p[1]]}
       else if(p[0]==="ping")answer();
+      else if(p[0]==="st"&&m===null){if(G.st&&!S.wiping)endGame("صاحب اللعبة أنهاها ومسح بياناتها");else G.st=null}
       else if(p[0]==="st"||p[0]==="stx")takeSt(m);
       else if((p[0]==="v"||p[0]==="a")&&p.length===3&&m&&str(m.to))((p[0]==="v"?G.votes:G.acts)[p[1]]=(p[0]==="v"?G.votes:G.acts)[p[1]]||{})[p[2]]=m.to;
       soon();
@@ -168,10 +169,11 @@ function connect(){
 let lastPing=0,lastAnswer=0;
 function ping(){if(SY&&Date.now()-lastPing>5000){lastPing=Date.now();SY.say("ping",{})}}
 function takeSt(m){if(m&&Array.isArray(m.ids)&&(!G.st||(+m.v||0)>=(+G.st.v||0)))G.st=m}
-function answer(){if(!SY||Date.now()-lastAnswer<1500)return;lastAnswer=Date.now();
+function answer(){if(!SY||S.wiping||Date.now()-lastAnswer<1500)return;lastAnswer=Date.now();
   if(S.myName)pub({t:"hi",id:S.myId,name:S.myName});
   if(G.st){SY.say("stx",G.st);const a=(G.acts[nightKey(G.st)]||{})[S.myId],v=(G.votes[voteKey(G.st)]||{})[S.myId];
     if(a)pub({t:"act",k:nightKey(G.st),id:S.myId,to:a});if(v)pub({t:"vote",k:voteKey(G.st),id:S.myId,to:v})}}
+function endGame(M){if(!SY&&!G)return;disconnect();G=null;S.code=null;S.view=null;document.documentElement.classList.remove("night");go("home");msg=M;render();}
 function fail(){if(S.screen==="conn")go("fail")}
 function soon(){if(document.activeElement&&document.activeElement.id==="myname"){pend=true;return}clearTimeout(soon.t);soon.t=setTimeout(()=>{if(S.screen==="live")render()},60)}
 function pub(m){
@@ -219,6 +221,8 @@ lobby(){
   ${msg?`<p class="warn">${esc(msg)}</p>`:""}
   ${st&&S.myName?`<section class="panel"><h2>إذا صار شي</h2><p class="sub">أي زر هنا يتغيّر عند الكل.</p>
   <div class="row"><button class="ghost sm" id="restart" style="flex:1">نعيد اللعبة من جديد</button><button class="ghost sm" id="zero" style="flex:1">تصفير النقاط</button></div>
+  <button class="ghost sm" id="wipe">إنهاء اللعبة ومسح بياناتها</button>
+  <p class="sub" style="font-size:14px">المسح يحذف الأسماء والنقاط والأصوات من خدمة المزامنة على طول، ويطلّع كل الجوالات من اللعبة. وحتى لو ما مسحتوها، كل شي ينحذف لحاله بعد ١٢ ساعة.</p>
   <p class="sub" style="font-size:14px">إعادة اللعبة توزّع أدوار جديدة على كل اللاعبين اللي بالقائمة فوق.</p></section>`:""}
   <div class="foot">${st?(S.myName?`<button class="big" id="resume">رجوع للعبة</button>`:"")
   :`<button class="big" id="start" ${r.length>=4&&S.myName?"":"disabled"}>ابدأ اللعبة</button>${r.length<4?`<p class="sub" style="text-align:center">تحتاجون ٤ لاعبين على الأقل</p>`:""}`}
@@ -230,7 +234,7 @@ live(){
   const R=rolesOf(st),mine=R[S.myId],inGame=st.ids.includes(S.myId),isAlive=inGame&&alive(st).includes(S.myId);
   document.documentElement.classList.toggle("night",st.phase==="night");
   {const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=st.phase==="night"?"#0a1410":"#1e4a38"}
-  if(live&&!G.names[S.myId]&&Date.now()-lastHi>8000){lastHi=Date.now();pub({t:"hi",id:S.myId,name:S.myName})}
+  if(live&&!S.wiping&&!G.names[S.myId]&&Date.now()-lastHi>8000){lastHi=Date.now();pub({t:"hi",id:S.myId,name:S.myName})}
   if(live&&st.ids.some(i=>!G.names[i]))ping();
   const k={roles:0,night:1,day:2,vote:3,elim:3,over:3}[st.phase];
   const top=`<div class="meta"><span class="pill">${st.phase==="night"?`الليلة <b>${st.night}</b>`:st.night?`اليوم <b>${st.night}</b>`:`اللعبة <b>${st.g}</b>`}</span>${inGame&&st.phase!=="roles"&&st.phase!=="over"?`<button class="pill" id="peek">دوري</button>`:""}<button class="pill" id="editname">${esc(S.myName)} · الإعدادات</button></div>${stepBar(k)}${msg?`<p class="warn">${esc(msg)}</p>`:""}`;
@@ -340,6 +344,7 @@ app.addEventListener("click",e=>{
   else if(b.id==="resume"){S.view=null;render()}
   else if(ds.kick){if(ds.sure)pub({t:"kick",id:ds.kick});else{ds.sure=1;b.textContent="متأكد؟"}}
   else if(b.id==="restart"&&!ds.sure){ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}
+  else if(b.id==="wipe"){if(ds.sure){b.disabled=true;b.textContent="يمسح…";const sy=SY;if(sy){S.wiping=true;sy.wipeAll(()=>{S.wiping=false;endGame("انمسحت بيانات اللعبة")})}else endGame("انمسحت بيانات اللعبة")}else{ds.sure=1;b.textContent="متأكد؟ تنمسح عند الكل. اضغط مرة ثانية"}}
   else if(b.id==="zero"){if(ds.sure)setSt({scores:{}});else{ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}}
   else if(b.id==="start"||b.id==="again"||b.id==="restart"){S.view=null;S.flip=false;setSt({g:((st&&st.g)||0)+1,ids:roster(),phase:"roles",night:0,dead:[],vn:0,fv:-1,news:null,elim:null,winner:null,scores:(st&&st.scores)||{}})}
   else if(b.id==="card"){if(S.peek)return;S.flip=!S.flip;try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}render()}
