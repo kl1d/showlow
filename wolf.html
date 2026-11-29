@@ -47,10 +47,17 @@
 <body>
 <div id="root">
 <div class="sadu"></div>
-<div class="bar"><a class="home" href="./">‹ الألعاب</a><button id="menuBtn" aria-label="القائمة"><span class="burger"></span>القائمة</button></div>
+<div class="bar"><a class="home" href="./">‹ الألعاب</a><button id="scoreBtn" class="scoreBtn" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 13h4v4h-4zM7 19h10v2H7z" fill="currentColor"/></svg>النقاط</button><button id="menuBtn" aria-label="القائمة"><span class="burger"></span>القائمة</button></div>
 <main id="app"></main>
 </div>
 
+<div id="scores" hidden>
+<div class="scrim" data-sclose></div>
+<section class="sheetp" role="dialog" aria-modal="true" aria-label="النقاط">
+<div class="tabs"><h2 style="flex:1;align-self:center">النقاط</h2><button class="x" data-sclose aria-label="إغلاق">×</button></div>
+<div class="tabc" id="scoreBody"></div>
+</section>
+</div>
 <div id="sheet" hidden>
 <div class="scrim" data-close></div>
 <section class="sheetp" role="dialog" aria-modal="true" aria-label="القائمة">
@@ -194,7 +201,8 @@ const pick=(bag,st,ok)=>{const raw=bag||{},o={};for(const v in raw)if(alive(st).
 const addPts=(sc,ids,v)=>{const o=Object.assign({},sc);ids.forEach(i=>o[i]=(o[i]||0)+v);return o};
 function finish(st,R,w,extra){
   const won=st.ids.filter(i=>(R[i]==="wolf")===(w==="wolves"));
-  return Object.assign({phase:"over",winner:w,scores:addPts(extra||st.scores||{},won,w==="wolves"?2:1)},{});
+  const wins=Object.assign({},st.wins||{});wins[w]=(wins[w]||0)+1;
+  return {phase:"over",winner:w,wins,scores:addPts(extra||st.scores||{},won,w==="wolves"?2:1)};
 }
 
 /* ---------- views ---------- */
@@ -325,6 +333,7 @@ function render(){
   if(["conn","fail","live"].includes(S.screen)&&!S.code)S.screen="home";
   if(S.screen!=="live")document.documentElement.classList.remove("night");
   app.innerHTML=(V[S.screen]||V.home)();
+  scoreBtn.hidden=!haveScores();if(!scoresEl.hidden){if(haveScores())drawScores();else closeScores()}
 }
 
 /* ---------- actions ---------- */
@@ -345,7 +354,7 @@ app.addEventListener("click",e=>{
   else if(ds.kick){if(ds.sure)pub({t:"kick",id:ds.kick});else{ds.sure=1;b.textContent="متأكد؟"}}
   else if(b.id==="restart"&&!ds.sure){ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}
   else if(b.id==="wipe"){if(ds.sure){b.disabled=true;b.textContent="يمسح…";const sy=SY;if(sy){S.wiping=true;sy.wipeAll(()=>{S.wiping=false;endGame("انمسحت بيانات اللعبة")})}else endGame("انمسحت بيانات اللعبة")}else{ds.sure=1;b.textContent="متأكد؟ تنمسح عند الكل. اضغط مرة ثانية"}}
-  else if(b.id==="zero"){if(ds.sure)setSt({scores:{}});else{ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}}
+  else if(b.id==="zero"){if(ds.sure)setSt({scores:{},wins:{}});else{ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}}
   else if(b.id==="start"||b.id==="again"||b.id==="restart"){S.view=null;S.flip=false;setSt({g:((st&&st.g)||0)+1,ids:roster(),phase:"roles",night:0,dead:[],vn:0,fv:-1,news:null,elim:null,winner:null,scores:(st&&st.scores)||{}})}
   else if(b.id==="card"){if(S.peek)return;S.flip=!S.flip;try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}render()}
   else if(b.id==="peek"){S.peek=true;render()}
@@ -384,6 +393,26 @@ app.addEventListener("keydown",e=>{if(e.target.id==="card"&&(e.key==="Enter"||e.
 app.addEventListener("focusout",e=>{if(e.target.id==="myname"&&pend){pend=false;setTimeout(()=>{if(S.screen==="live"&&document.activeElement?.id!=="myname")render()},150)}});
 
 /* menu sheet */
+
+/* scoreboard shortcut: live standings from any step */
+const scoresEl=document.getElementById("scores"),scoreBtn=document.getElementById("scoreBtn");
+function rankList(sc,ids,isMe,name,delta){
+  ids=[...new Set(ids)].sort((a,b)=>(sc[b]||0)-(sc[a]||0));
+  if(!ids.length)return `<p class="sub">ما فيه نقاط للحين.</p>`;
+  return `<ol class="score">${ids.map((id,k)=>`<li class="${k===0&&sc[id]?"first":""}"><span class="n">${k+1}</span><b>${esc(name(id))}${isMe(id)?" (أنت)":""}</b><span class="d">${delta&&delta[id]?"+"+delta[id]:""}</span><span class="n">${sc[id]||0}</span></li>`).join("")}</ol>`;
+}
+const openScores=()=>{scoresEl.hidden=false;document.body.style.overflow="hidden";drawScores()};
+const closeScores=()=>{scoresEl.hidden=true;document.body.style.overflow=""};
+scoreBtn.addEventListener("click",openScores);
+scoresEl.addEventListener("click",e=>{if(e.target.closest("[data-sclose]"))closeScores()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!scoresEl.hidden)closeScores()});
+function haveScores(){return S.screen==="live"&&G&&G.st}
+function drawScores(){
+  const body=document.getElementById("scoreBody");if(!G||!G.st){body.innerHTML=`<p class="sub">ما فيه نقاط للحين.</p>`;return}
+  const st=G.st,w=st.wins||{};
+  body.innerHTML=`<h3>الفرق</h3><div class="teams"><div>الذيابة<b>${w.wolves||0}</b><span class="sub">لعبة فازوا فيها</span></div><div>أهل المخيم<b>${w.camp||0}</b><span class="sub">لعبة فازوا فيها</span></div></div>
+  <h3>اللاعبين</h3>`+rankList(st.scores||{},[...roster(),...Object.keys(st.scores||{})],id=>id===S.myId,nm)+`<p class="sub" style="font-size:14px">الذيب +٢ لو فازوا الذيابة · أهل المخيم +١ لو فاز المخيم · القصّاص +١ لو كشف ذيب · الحارس +١ لو أنقذ أحد</p>`;
+}
 const sheet=$("sheet");
 const showTab=t=>{sheet.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));["how","roles","pts"].forEach(k=>$("tab-"+k).hidden=k!==t);sheet.querySelector(".sheetp").scrollTop=0};
 const openSheet=t=>{sheet.hidden=false;document.body.style.overflow="hidden";showTab(t||"how")};

@@ -71,6 +71,11 @@ button:disabled{opacity:.5}
 #menuBtn{background:var(--bg2);color:var(--ink);min-height:40px;padding:6px 14px;font-size:15px;border-radius:99px;display:inline-flex;align-items:center;gap:8px}
 .burger{width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;border-radius:2px}
 #sheet{position:fixed;inset:0;z-index:50}
+#scores{position:fixed;inset:0;z-index:50}
+.scoreBtn{background:var(--sun);color:var(--blk);min-height:40px;padding:6px 14px;font-size:15px;border-radius:99px;display:inline-flex;align-items:center;gap:6px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.teams div{background:rgba(0,0,0,.2);border-radius:14px;padding:10px;text-align:center}
+.teams b{display:block;font:700 34px/1.1 "Reem Kufi",sans-serif;color:var(--sun)}
 .scrim{position:absolute;inset:0;background:rgba(10,5,3,.6)}
 .sheetp{position:absolute;bottom:0;inset-inline:0;margin-inline:auto;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg2);border-radius:22px 22px 0 0;padding:0 max(4.5vw,16px) calc(24px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}

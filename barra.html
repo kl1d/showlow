@@ -116,6 +116,12 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #menuBtn{background:var(--bg2);color:var(--ink);min-height:40px;padding:6px 14px;font-size:15px;border-radius:99px;display:inline-flex;align-items:center;gap:8px}
 .burger{width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;border-radius:2px}
 #sheet{position:fixed;inset:0;z-index:50}
+#scores{position:fixed;inset:0;z-index:50}
+.scoreBtn{background:var(--sun);color:var(--blk);min-height:40px;padding:6px 14px;font-size:15px;border-radius:99px;display:inline-flex;align-items:center;gap:6px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.teams div{background:rgba(0,0,0,.2);border-radius:14px;padding:10px;text-align:center}
+.teams b{display:block;font:700 34px/1.1 "Reem Kufi",sans-serif;color:var(--sun)}
+
 .scrim{position:absolute;inset:0;background:rgba(10,5,3,.6)}
 .sheetp{position:absolute;bottom:0;inset-inline:0;margin-inline:auto;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg2);border-radius:22px 22px 0 0;padding:0 max(4.5vw,16px) calc(24px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -139,8 +145,15 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <body>
 <div id="root">
 <div class="sadu"></div>
-<div class="bar"><a class="home" href="./">‹ الألعاب</a><button id="menuBtn" aria-label="القائمة"><span class="burger"></span>القائمة</button></div>
+<div class="bar"><a class="home" href="./">‹ الألعاب</a><button id="scoreBtn" class="scoreBtn" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 13h4v4h-4zM7 19h10v2H7z" fill="currentColor"/></svg>النقاط</button><button id="menuBtn" aria-label="القائمة"><span class="burger"></span>القائمة</button></div>
 <main id="app"></main>
+</div>
+<div id="scores" hidden>
+<div class="scrim" data-sclose></div>
+<section class="sheetp" role="dialog" aria-modal="true" aria-label="النقاط">
+<div class="tabs"><h2 style="flex:1;align-self:center">النقاط</h2><button class="x" data-sclose aria-label="إغلاق">×</button></div>
+<div class="tabc" id="scoreBody"></div>
+</section>
 </div>
 <div id="sheet" hidden>
 <div class="scrim" data-close></div>
@@ -532,6 +545,7 @@ function render(){
   if(!V[S.screen]||(netScreens.includes(S.screen)&&!(S.net&&dec(S.net.code)))||(oneScreens.includes(S.screen)&&!S.r))S.screen="setup";
   app.innerHTML=V[S.screen]();
   if(S.screen==="discuss")startTimer();
+  scoreBtn.hidden=!haveScores();if(!scoresEl.hidden){if(haveScores())drawScores();else closeScores()}
 }
 
 app.addEventListener("submit",e=>{
@@ -605,6 +619,27 @@ const keepAwake=()=>{try{if(!wake&&navigator.wakeLock&&document.visibilityState=
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S&&S.screen!=="setup")keepAwake()});
 document.addEventListener("click",e=>{keepAwake();if(e.target.closest("#card"))try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}},true);
 /* menu sheet: instructions + scoring tabs */
+
+/* scoreboard shortcut: live standings from any step */
+const scoresEl=document.getElementById("scores"),scoreBtn=document.getElementById("scoreBtn");
+function rankList(sc,ids,isMe,name,delta){
+  ids=[...new Set(ids)].sort((a,b)=>(sc[b]||0)-(sc[a]||0));
+  if(!ids.length)return `<p class="sub">ما فيه نقاط للحين.</p>`;
+  return `<ol class="score">${ids.map((id,k)=>`<li class="${k===0&&sc[id]?"first":""}"><span class="n">${k+1}</span><b>${esc(name(id))}${isMe(id)?" (أنت)":""}</b><span class="d">${delta&&delta[id]?"+"+delta[id]:""}</span><span class="n">${sc[id]||0}</span></li>`).join("")}</ol>`;
+}
+const openScores=()=>{scoresEl.hidden=false;document.body.style.overflow="hidden";drawScores()};
+const closeScores=()=>{scoresEl.hidden=true;document.body.style.overflow=""};
+scoreBtn.addEventListener("click",openScores);
+scoresEl.addEventListener("click",e=>{if(e.target.closest("[data-sclose]"))closeScores()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!scoresEl.hidden)closeScores()});
+function haveScores(){return (S.screen==="live"&&G&&G.st)||(S.mode==="one"&&S.roundNo>0&&!["seat","ncard","nask","nvote","nreveal","conn","fail","live"].includes(S.screen))}
+function drawScores(){
+  const body=document.getElementById("scoreBody");
+  if(S.screen==="live"&&G&&G.st){const st=G.st;
+    body.innerHTML=`<p class="sub">بعد ${st.rv===2?"الجولة "+st.round:st.round>1?"الجولة "+(st.round-1):"البداية"} · الكود <b dir="ltr">${esc(S.net.code)}</b></p>`+rankList(st.scores||{},[...roster(),...Object.keys(st.scores||{})],id=>id===S.myId,nm,st.rv===2?st.delta:null)+`<p class="sub" style="font-size:14px">كل واحد صوّت صح +١ · اللي برّا لو هرب +٣ · لو انصاد ومو الكل صوّت عليه +١ · لو عرف الكلمة +٢</p>`;
+  }else{const sc={},ids=S.players.map((p,i)=>{sc[i]=p.score;return String(i)});
+    body.innerHTML=`<p class="sub">جوال واحد للكل · بعد ${S.roundNo} ${S.roundNo>2&&S.roundNo<11?"جولات":"جولة"}</p>`+rankList(sc,ids,()=>false,i=>S.players[i].name);}
+}
 const sheet=document.getElementById("sheet");
 const openSheet=t=>{sheet.hidden=false;document.body.style.overflow="hidden";showTab(t||"how")};
 const closeSheet=()=>{sheet.hidden=true;document.body.style.overflow=""};
