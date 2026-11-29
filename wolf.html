@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#150c0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23150c0a'/%3E%3Cpath d='M14 12 L24 26 L40 26 L50 12 L52 34 Q52 50 32 56 Q12 50 12 34 Z' fill='%23fff7ea'/%3E%3Ccircle cx='24' cy='36' r='3' fill='%23f5b301'/%3E%3Ccircle cx='40' cy='36' r='3' fill='%23f5b301'/%3E%3C/svg%3E">
+<title>ذيب المخيّم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.role{color:var(--card)}
+.role svg{width:38%;height:auto}
+.role .rn{font:700 clamp(28px,9vw,40px)/1.15 "Reem Kufi",sans-serif}
+.role p{font-size:15px;line-height:1.5}
+.role.wolf{background:#16100c;color:#f5b301;border:3px solid #f5b301}
+.role.guard{background:#1f5c46}
+.role.tracker{background:#7a4a12}
+.role.folk{background:#9e2219}
+.mates{background:rgba(255,255,255,.12);border-radius:10px;padding:4px 10px;font-size:14px}
+.moon{width:64px;height:64px;border-radius:50%;background:#f3e6c8;box-shadow:inset -14px 6px 0 #c9b48c;margin:0 auto}
+.news{font:700 clamp(24px,7.5vw,34px)/1.3 "Reem Kufi",sans-serif}
+.result{border-radius:14px;padding:12px;text-align:center;font:700 22px "Reem Kufi",sans-serif}
+.result.bad{background:#16100c;color:#f5b301;border:2px solid #f5b301}
+.result.good{background:var(--ok);color:#06230f}
+.rolelist li span{flex:1}
+.rolelist em{font-style:normal;font-weight:800;color:var(--sun)}
+</style>
+</head>
+<body>
+<div id="root">
+<div class="sadu"></div>
+<div class="bar"><a class="home" href="./">‹ الألعاب</a><button id="menuBtn" aria-label="القائمة"><span class="burger"></span>القائمة</button></div>
+<main id="app"></main>
+</div>
+
+<div id="sheet" hidden>
+<div class="scrim" data-close></div>
+<section class="sheetp" role="dialog" aria-modal="true" aria-label="القائمة">
+<div class="tabs"><button data-tab="how" class="on">طريقة اللعب</button><button data-tab="roles">الأدوار</button><button data-tab="pts">النقاط</button><button class="x" data-close aria-label="إغلاق">×</button></div>
+<div class="tabc" id="tab-how">
+<p>بالمخيّم فيه <b>ذيابة متخفّين</b> بين الربع. كل ليلة يختارون واحد يطلّعونه من اللعبة، وكل نهار أهل المخيم يتناقشون ويصوّتون عشان يطردون واحد يشكّون إنه ذيب.</p>
+<h3>البداية</h3>
+<ol>
+<li>واحد يضغط «أنشئ لعبة» ويقول الكود للباقين، والكل يدخل بالكود ويكتب اسمه. تحتاجون ٤ لاعبين على الأقل، والأحلى ٦ وفوق.</li>
+<li>كل واحد يقلب بطاقته ويشوف دوره لحاله. الذيابة يشوفون مين ربعهم.</li>
+</ol>
+<h3>الليل</h3>
+<ol>
+<li>كل واحد يختار من جواله <b>بصمت</b>، حتى أهل المخيم عشان محد يعرف مين عنده دور.</li>
+<li>الذيابة يختارون الفريسة، والحارس يختار مين يحمي، وقصّاص الأثر يختار مين يتبع أثره ويعرف فوراً إذا هو ذيب.</li>
+<li>لما الكل يخلص، اضغطوا «طلع الصبح».</li>
+</ol>
+<h3>النهار</h3>
+<ol>
+<li>تنكشف أخبار الليل: مين طلع، أو إن الحارس أنقذه.</li>
+<li>ناقشوا وتّهموا بعض، وبعدين كل واحد حي يصوّت من جواله على اللي يبي يطرده.</li>
+<li>اللي ياخذ أكثر أصوات يطلع وينكشف دوره. لو تعادل، محد يطلع.</li>
+</ol>
+<h3>الفوز</h3>
+<ul><li><b>أهل المخيم</b> يفوزون لو طردوا كل الذيابة.</li><li><b>الذيابة</b> يفوزون لو صار عددهم مثل عدد الباقين أو أكثر.</li></ul>
+<p class="sub">اللي يطلع من اللعبة يقدر يتفرج ويشوف كل الأدوار، بس لا يتكلم ولا يلمّح.</p>
+</div>
+<div class="tabc" id="tab-roles" hidden>
+<ul class="ptlist">
+<li><span class="pt">ذيب</span><span>كل ليلة يختار مع ربعه واحد يطلّعونه. بالنهار يتظاهر إنه من أهل المخيم. ذيب واحد لـ ٤-٦ لاعبين، ذيبين لـ ٧-٩، وثلاثة لـ ١٠ وفوق.</span></li>
+<li><span class="pt">حارس</span><span>كل ليلة يحمي واحد (يقدر يحمي نفسه). لو الذيابة اختاروه، ينجو.</span></li>
+<li><span class="pt">قصّاص</span><span>قصّاص الأثر: كل ليلة يتبع أثر واحد ويعرف إذا هو ذيب ولا لا. يكون موجود من ٥ لاعبين وفوق.</span></li>
+<li><span class="pt">مخيّم</span><span>من أهل المخيم: ما عنده شي بالليل، بس صوته بالنهار هو اللي يطرد الذيابة.</span></li>
+</ul>
+</div>
+<div class="tabc" id="tab-pts" hidden>
+<ul class="ptlist">
+<li><span class="pt">+٢</span><span>لكل ذيب لو فازوا الذيابة</span></li>
+<li><span class="pt">+١</span><span>لكل واحد من أهل المخيم (الحارس والقصّاص معهم) لو فاز المخيم</span></li>
+<li><span class="pt">+١</span><span>للقصّاص لو كشف ذيب بالليل</span></li>
+<li><span class="pt">+١</span><span>للحارس لو أنقذ أحد</span></li>
+</ul>
+<p class="sub">النقاط تتجمّع من لعبة للثانية طالما تلعبون بنفس الكود، وتنحفظ ١٢ ساعة.</p>
+</div>
+</section>
+</div>
+
+<script src="mqtt.min.js"></script>
+<script src="sync.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const app=$("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const sshuf=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+
+let S={};
+try{S=JSON.parse(localStorage.getItem("ShowLow-wolf"))||{}}catch(e){}
+S=Object.assign({screen:"home",code:null,myName:"",myId:null,flip:false,view:null},S);
+if(!S.myName){try{const o=JSON.parse(localStorage.getItem("ShowLow-v1"));if(o&&o.myName)S.myName=o.myName}catch(e){}}
+if(!S.myId)S.myId="w"+Math.random().toString(36).slice(2,10);
+const save=()=>{try{localStorage.setItem("ShowLow-wolf",JSON.stringify(S))}catch(e){}};
+let msg="";
+const go=s=>{S.screen=s;msg="";save();render();window.scrollTo(0,0)};
+
+/* ---------- roles ---------- */
+const ICON={
+wolf:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 8 L24 25 L40 25 L52 8 L54 33 Q54 50 32 58 Q10 50 10 33 Z" fill="currentColor"/><path d="M24 44 Q32 50 40 44 L32 52 Z" fill="#16100c"/><circle cx="23" cy="35" r="3.4" fill="#16100c"/><circle cx="41" cy="35" r="3.4" fill="#16100c"/></svg>`,
+guard:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 L55 13 V30 Q55 49 32 59 Q9 49 9 30 V13 Z" fill="currentColor"/><path d="M32 14 V50 Q46 43 46 30 V19 Z" fill="#1f5c46" opacity=".35"/></svg>`,
+tracker:`<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><ellipse cx="22" cy="40" rx="7" ry="10"/><circle cx="14" cy="26" r="3"/><circle cx="20" cy="23" r="3"/><circle cx="27" cy="24" r="3"/><ellipse cx="44" cy="26" rx="7" ry="10"/><circle cx="36" cy="12" r="3"/><circle cx="42" cy="9" r="3"/><circle cx="49" cy="10" r="3"/></g></svg>`,
+folk:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54 L32 10 L60 54 Z" fill="currentColor"/><path d="M32 54 L23 54 L32 30 L41 54 Z" fill="#9e2219"/><path d="M32 10 L32 4" stroke="currentColor" stroke-width="3"/></svg>`
+};
+const ROLE={
+wolf:{n:"ذيب",d:"كل ليلة تختارون أنت وربعك واحد تطلّعونه. بالنهار تظاهر إنك من أهل المخيم."},
+guard:{n:"الحارس",d:"كل ليلة اختار واحد تحميه، وتقدر تحمي نفسك. لو الذيابة اختاروه ينجو."},
+tracker:{n:"قصّاص الأثر",d:"كل ليلة تتبع أثر واحد وتعرف إذا هو ذيب. لا تفضح نفسك بسرعة."},
+folk:{n:"من أهل المخيم",d:"ما عندك شي بالليل. بالنهار ناقش وصوّت عشان تطردون الذيابة."}
+};
+function rolesOf(st){
+  const n=st.ids.length,w=n>=10?3:n>=7?2:1,deck=Array(w).fill("wolf");
+  deck.push("guard");if(n>=5)deck.push("tracker");while(deck.length<n)deck.push("folk");
+  const sh=sshuf(deck,rng((+S.code||1)*13+st.g*7919)),o={};
+  st.ids.forEach((id,i)=>o[id]=sh[i]);return o;
+}
+const alive=st=>st.ids.filter(i=>!(st.dead||[]).includes(i));
+function winner(st,R){const a=alive(st),w=a.filter(i=>R[i]==="wolf").length;if(!w)return"camp";if(w>=a.length-w)return"wolves";return null}
+
+/* ---------- live sync (sync.js: public MQTT broker with retained messages) ---------- */
+let SY=null,G=null,live=false,pend=false,lastHi=0;
+function disconnect(){if(SY){SY.close();SY=null}live=false}
+function connect(){
+  disconnect();
+  G={names:{},first:{},st:null,acts:{},votes:{}};
+  if(!S.joinT||S.joinCode!==S.code){S.joinT=Date.now();S.joinCode=S.code;save()}
+  const sy=LiveSync("wolf-"+S.code,{
+    open(){if(SY!==sy)return;live=true;if(S.myName)pub({t:"hi",id:S.myId,name:S.myName});if(S.screen==="conn")S.screen="live";save();soon();setTimeout(ping,500)},
+    fail(){if(SY===sy){disconnect();fail()}},
+    err(){msg="ما وصل، تأكد من النت وحاول مرة ثانية";render()},
+    msg(p,m){
+      if(SY!==sy)return;const str=v=>typeof v==="string";
+      if(p[0]==="p"&&str(p[1])){if(m&&str(m.name)){G.names[p[1]]=m.name.slice(0,20);G.first[p[1]]=+m.t||0}else delete G.names[p[1]]}
+      else if(p[0]==="ping")answer();
+      else if(p[0]==="st"||p[0]==="stx")takeSt(m);
+      else if((p[0]==="v"||p[0]==="a")&&p.length===3&&m&&str(m.to))((p[0]==="v"?G.votes:G.acts)[p[1]]=(p[0]==="v"?G.votes:G.acts)[p[1]]||{})[p[2]]=m.to;
+      soon();
+    }});
+  SY=sy;
+}
+
+/* self-healing: a phone that just joined (or sees an unknown player) asks everyone to re-send.
+   Each phone answers with its own name, its own current vote, and the newest game state it has.
+   Game state carries a version number so an older copy never replaces a newer one. */
+let lastPing=0,lastAnswer=0;
+function ping(){if(SY&&Date.now()-lastPing>5000){lastPing=Date.now();SY.say("ping",{})}}
+function takeSt(m){if(m&&Array.isArray(m.ids)&&(!G.st||(+m.v||0)>=(+G.st.v||0)))G.st=m}
+function answer(){if(!SY||Date.now()-lastAnswer<1500)return;lastAnswer=Date.now();
+  if(S.myName)pub({t:"hi",id:S.myId,name:S.myName});
+  if(G.st){SY.say("stx",G.st);const a=(G.acts[nightKey(G.st)]||{})[S.myId],v=(G.votes[voteKey(G.st)]||{})[S.myId];
+    if(a)pub({t:"act",k:nightKey(G.st),id:S.myId,to:a});if(v)pub({t:"vote",k:voteKey(G.st),id:S.myId,to:v})}}
+function fail(){if(S.screen==="conn")go("fail")}
+function soon(){if(document.activeElement&&document.activeElement.id==="myname"){pend=true;return}clearTimeout(soon.t);soon.t=setTimeout(()=>{if(S.screen==="live")render()},60)}
+function pub(m){
+  if(!SY)return;
+  if(m.t==="hi")SY.pub("p/"+m.id,{name:m.name,t:S.joinT||Date.now()});
+  else if(m.t==="kick")SY.pub("p/"+m.id,null);
+  else if(m.t==="vote")SY.pub("v/"+m.k+"/"+m.id,{to:m.to});
+  else if(m.t==="act")SY.pub("a/"+m.k+"/"+m.id,{to:m.to});
+  else if(m.t==="st")SY.pub("st",m.s);
+}
+const setSt=p=>{msg="";S.flip=false;pub({t:"st",s:Object.assign({},G.st,p,{v:((G.st&&+G.st.v)||0)+1})})};
+const roster=()=>Object.keys(G.names).sort((a,b)=>(G.first[a]-G.first[b])||(a<b?-1:1));
+const nm=id=>G.names[id]||"لاعب";
+const me=id=>esc(nm(id))+(id===S.myId?" (أنت)":"");
+const nightKey=st=>st.g+"-n"+st.night;
+const voteKey=st=>st.g+"-d"+st.night+"-"+(st.vn||0);
+const pick=(bag,st,ok)=>{const raw=bag||{},o={};for(const v in raw)if(alive(st).includes(v)&&ok(v,raw[v]))o[v]=raw[v];return o};
+const addPts=(sc,ids,v)=>{const o=Object.assign({},sc);ids.forEach(i=>o[i]=(o[i]||0)+v);return o};
+function finish(st,R,w,extra){
+  const won=st.ids.filter(i=>(R[i]==="wolf")===(w==="wolves"));
+  return Object.assign({phase:"over",winner:w,scores:addPts(extra||st.scores||{},won,w==="wolves"?2:1)},{});
+}
+
+/* ---------- views ---------- */
+const stepBar=k=>`<ol class="steps">${["الأدوار","الليل","النهار","التصويت"].map((s,i)=>`<li class="${i===k?"on":i<k?"ok":""}">${s}</li>`).join("")}</ol>`;
+const V={
+home(){
+  return `<header><h1>ذيب المخيّم</h1><p class="sub">بين الربع ذيابة متخفّين. بالليل يصطادون، وبالنهار تكشفونهم… أو ياكلونكم.</p></header>
+  <section class="panel"><h2>انضم للعبة</h2><p class="sub">اكتب الكود اللي عطاك إياه صاحب اللعبة</p>
+  <form class="row" id="join"><input type="text" class="code" id="jcode" inputmode="numeric" placeholder="الكود" autocomplete="off" value="${esc(S.code||"")}"><button class="sm" style="background:var(--sun);color:var(--blk);min-height:52px">انضم</button></form>
+  ${msg?`<p class="warn">${esc(msg)}</p>`:""}</section>
+  <section class="panel"><h2>أو أنشئ لعبة جديدة</h2><p class="sub">تحتاجون ٤ لاعبين على الأقل، والأحلى ٦ وفوق. الأدوار تتوزع لحالها.</p>
+  <button class="big" id="create">أنشئ لعبة</button></section>
+  <div class="row"><button class="ghost sm" data-open="how" style="flex:1">طريقة اللعب</button><button class="ghost sm" data-open="roles" style="flex:1">الأدوار</button><button class="ghost sm" data-open="pts" style="flex:1">النقاط</button></div>`;
+},
+conn(){return `<div class="banner"><h2>يتصل باللعبة…</h2><p>الكود <b dir="ltr">${esc(S.code)}</b></p></div><button class="ghost" id="leave">إلغاء</button>`},
+fail(){return `<div class="banner"><h2>ما قدرنا نتصل</h2><p>تأكد من النت وحاول مرة ثانية.</p></div><button class="big" id="retry">حاول مرة ثانية</button><button class="ghost sm" id="leave">رجوع</button>`},
+lobby(){
+  const r=roster(),st=G.st;
+  return `<header><h2>كود اللعبة</h2><p class="sub">قولوه للباقين عشان يدخلون من جوالاتهم</p></header>
+  <div class="bigcode">${esc(S.code)}</div>
+  <section class="panel"><h2>اسمك</h2><form class="row" id="nameform"><input type="text" id="myname" maxlength="20" placeholder="اكتب اسمك أو لقبك" autocomplete="off" value="${esc(S.myName||"")}"><button class="sm" style="background:var(--sun);color:var(--blk)">${S.myName?"حفظ":"دخول"}</button></form></section>
+  <section class="panel"><h2>اللاعبين (${r.length})</h2>
+  ${r.length?`<ul class="plist">${r.map(id=>`<li><span>${me(id)}</span>${id===S.myId?"":`<button class="x" data-kick="${esc(id)}" aria-label="حذف">×</button>`}</li>`).join("")}</ul>`:`<p class="sub">ما أحد دخل للحين</p>`}</section>
+  ${msg?`<p class="warn">${esc(msg)}</p>`:""}
+  ${st&&S.myName?`<section class="panel"><h2>إذا صار شي</h2><p class="sub">أي زر هنا يتغيّر عند الكل.</p>
+  <div class="row"><button class="ghost sm" id="restart" style="flex:1">نعيد اللعبة من جديد</button><button class="ghost sm" id="zero" style="flex:1">تصفير النقاط</button></div>
+  <p class="sub" style="font-size:14px">إعادة اللعبة توزّع أدوار جديدة على كل اللاعبين اللي بالقائمة فوق.</p></section>`:""}
+  <div class="foot">${st?(S.myName?`<button class="big" id="resume">رجوع للعبة</button>`:"")
+  :`<button class="big" id="start" ${r.length>=4&&S.myName?"":"disabled"}>ابدأ اللعبة</button>${r.length<4?`<p class="sub" style="text-align:center">تحتاجون ٤ لاعبين على الأقل</p>`:""}`}
+  <button class="ghost sm" id="leave">خروج</button></div>`;
+},
+live(){
+  const st=G.st;
+  if(!S.myName||S.view==="lobby"||!st)return V.lobby();
+  const R=rolesOf(st),mine=R[S.myId],inGame=st.ids.includes(S.myId),isAlive=inGame&&alive(st).includes(S.myId);
+  document.documentElement.classList.toggle("night",st.phase==="night");
+  if(live&&!G.names[S.myId]&&Date.now()-lastHi>8000){lastHi=Date.now();pub({t:"hi",id:S.myId,name:S.myName})}
+  if(live&&st.ids.some(i=>!G.names[i]))ping();
+  const k={roles:0,night:1,day:2,vote:3,elim:3,over:3}[st.phase];
+  const top=`<div class="meta"><span class="pill">${st.phase==="night"?`الليلة <b>${st.night}</b>`:st.night?`اليوم <b>${st.night}</b>`:`اللعبة <b>${st.g}</b>`}</span>${inGame&&st.phase!=="roles"&&st.phase!=="over"?`<button class="pill" id="peek">دوري</button>`:""}<button class="pill" id="editname">${esc(S.myName)} · الإعدادات</button></div>${stepBar(k)}${msg?`<p class="warn">${esc(msg)}</p>`:""}`;
+  const roleCard=open=>{
+    const mates=st.ids.filter(i=>R[i]==="wolf"&&i!==S.myId);
+    return `<div class="stage"><div class="card ${open?"flip":""}" id="card" role="button" tabindex="0" aria-label="اقلب البطاقة">
+    <div class="face back"><b>اضغط لدورك</b></div>
+    ${open?`<div class="face front role ${mine}">${ICON[mine]}<div class="rn">${ROLE[mine].n}</div><p>${ROLE[mine].d}</p>${mine==="wolf"?`<div class="mates">${mates.length?"ربعك: "+mates.map(i=>esc(nm(i))).join("، "):"أنت الذيب الوحيد"}</div>`:""}</div>`:`<div class="face front"></div>`}
+    </div></div>`;
+  };
+  const deadList=()=>`<section class="panel"><b>الأدوار (تشوفها لأنك طالع)</b><ul class="plist rolelist">${st.ids.map(i=>`<li><span>${me(i)}</span><em>${ROLE[R[i]].n}</em></li>`).join("")}</ul></section>`;
+  if(S.peek&&inGame)return top+roleCard(true)+`<div class="foot"><button class="big" id="unpeek">خبّها، رجوع</button></div>`;
+
+  if(st.phase==="roles"){
+    if(!inGame)return top+`<div class="banner"><h2>اللعبة بدأت قبل ما يوصل اسمك</h2><p>الأدوار توزعت خلاص. خلّهم يعيدون اللعبة من «الإعدادات» عشان تدخل، أو تفرّج وادخل اللعبة الجاية.</p></div>`;
+    return top+roleCard(S.flip)+`<p class="sub" style="text-align:center">${S.flip?"اضغط على البطاقة عشان تخفيها":"شوف دورك لحالك ولا تخلّي أحد يشوف"}</p>
+    <div class="foot"><button class="big" id="tonight">الكل شاف دوره؟ ننام</button></div>`;
+  }
+
+  if(st.phase==="night"){
+    const acts=pick(G.acts[nightKey(st)],st,()=>true),al=alive(st),done=al.filter(i=>acts[i]).length,all=done===al.length;
+    let h=top+`<div class="moon"></div><header style="text-align:center"><h2>الليلة ${st.night}</h2><p class="sub">الكل يختار من جواله بصمت، حتى أهل المخيم، عشان محد يعرف مين عنده دور.</p></header>`;
+    if(!isAlive)h+=`<div class="banner"><p>أنت طالع من اللعبة. تفرّج بصمت.</p></div>`+deadList();
+    else{
+      const my=acts[S.myId];
+      let opts=al.filter(i=>i!==S.myId),q="مين تشك فيه؟",extra="";
+      if(mine==="wolf"){opts=al.filter(i=>R[i]!=="wolf");q="مين الفريسة الليلة؟";
+        const mates=al.filter(i=>R[i]==="wolf"&&i!==S.myId);
+        if(mates.length)extra=`<p class="sub">${mates.map(i=>acts[i]?`${esc(nm(i))} اختار <b style="color:var(--sun)">${esc(nm(acts[i]))}</b>`:`${esc(nm(i))} ما اختار للحين`).join(" · ")}</p>`;}
+      if(mine==="guard"){opts=al;q="مين تحمي الليلة؟"}
+      if(mine==="tracker"){q="مين تتبع أثره؟"}
+      h+=`<section class="panel"><h3>${q}</h3>${extra}<div class="grid">${opts.map(i=>`<button class="${my===i?"sel":""}" data-act="${esc(i)}">${me(i)}</button>`).join("")}</div>
+      ${mine==="tracker"&&my?`<div class="result ${R[my]==="wolf"?"bad":"good"}">${esc(nm(my))} ${R[my]==="wolf"?"ذيب!":"مو ذيب"}</div>`:""}
+      ${mine==="folk"&&my?`<p class="sub">تم. اختيارك ما يأثر على شي، بس يخلّي الذيابة ما يعرفون مين يسوي شي.</p>`:""}</section>`;
+    }
+    h+=`<p class="sub" style="text-align:center">خلص ${done} من ${al.length}</p>`;
+    return h+`<div class="foot">${all?`<button class="big" id="dawn">طلع الصبح</button>`:`<button class="ghost sm" id="forcedawn">ننهي الليل الحين</button>`}</div>`;
+  }
+
+  const news=st.news||{};
+  if(st.phase==="day"){
+    const line=!news.victim?`ليلة هادية، الذيابة ما قدروا يختارون أحد`:news.saved?`الذيابة هجموا على أحد، بس الحارس أنقذه! ما طلع أحد`:`الذيابة أكلوا <b style="color:#9e2219">${me(news.victim)}</b>`;
+    return top+`<div class="banner"><p>صباح الخير يا أهل المخيم</p><div class="news">${line}</div>${news.victim&&!news.saved?`<p>كان: <b>${ROLE[R[news.victim]].n}</b></p>`:""}</div>
+    <section class="panel"><b>اللي باقين (${alive(st).length})</b><div class="chips">${st.ids.map(i=>`<span class="vchip ${alive(st).includes(i)?"on":"dead"}">${me(i)}</span>`).join("")}</div></section>
+    <p class="sub">ناقشوا: مين تشكّون إنه ذيب؟ وبعدين صوّتوا.</p>${isAlive?"":deadList()}
+    <div class="foot"><button class="big" id="tovote">نصوّت</button></div>`;
+  }
+
+  if(st.phase==="vote"){
+    const al=alive(st),vs=pick(G.votes[voteKey(st)],st,(v,t)=>al.includes(t)&&v!==t),voted=al.filter(i=>vs[i]),my=vs[S.myId],all=voted.length===al.length,showRes=all||st.fv===(st.vn||0);
+    const t=al.map(i=>[i,voted.filter(v=>vs[v]===i).length]).sort((a,b)=>b[1]-a[1]),lead=t.filter(x=>x[1]>0&&x[1]===t[0][1]);
+    let h=top+`<header><h2>مين نطرد؟</h2><p class="sub">كل واحد حي يصوّت من جواله. الأصوات تنكشف لما الكل يصوّت.</p></header>
+    <section class="panel"><div class="row" style="justify-content:space-between"><b>صوّت ${voted.length} من ${al.length}</b></div>
+    <div class="chips">${al.map(i=>`<span class="vchip ${vs[i]?"on":""}">${vs[i]?"✓ ":""}${me(i)}</span>`).join("")}</div></section>`;
+    if(!showRes){
+      if(isAlive)h+=`<p class="sub">${my?`صوّتّ على <b style="color:var(--sun)">${me(my)}</b>، تقدر تغيّر رايك.`:"اختر اللي تبي تطرده:"}</p>
+      <div class="grid">${al.filter(i=>i!==S.myId).map(i=>`<button class="${my===i?"sel":""}" data-lv="${esc(i)}">${me(i)}</button>`).join("")}</div>`;
+      else h+=deadList();
+      return h+`<div class="foot"><div class="row"><button class="ghost sm" id="backday">رجوع للنقاش</button>${voted.length?`<button class="ghost sm" id="forcevote">ننهي التصويت</button>`:""}</div></div>`;
+    }
+    h+=`<section class="panel"><h3>النتيجة</h3><ul class="score">${t.map(([i,c])=>`<li class="${lead.length===1&&lead[0][0]===i?"first":""}"><span class="n">${c}</span><b>${me(i)}</b><span style="font-size:14px">${voted.filter(v=>vs[v]===i).map(v=>esc(nm(v))).join("، ")}</span><span></span></li>`).join("")}</ul></section>`;
+    if(lead.length===1)return h+`<div class="foot"><button class="big" data-elim="${esc(lead[0][0])}">نطرد ${me(lead[0][0])}</button><button class="ghost sm" id="revote">نعيد التصويت</button></div>`;
+    return h+`<div class="banner"><h2>تعادل!</h2><p>محد يطلع اليوم، إلا لو تبون تعيدون التصويت.</p></div>
+    <div class="foot"><div class="row"><button class="ghost sm" id="revote">نعيد التصويت</button><button class="ghost sm" id="tonight">ننام بدون طرد</button></div></div>`;
+  }
+
+  if(st.phase==="elim"){
+    const x=st.elim,wolf=R[x]==="wolf";
+    return top+`<div class="banner"><p>طردتوا</p><div class="news">${me(x)}</div><div class="result ${wolf?"bad":"good"}" style="margin-top:6px">${wolf?"كان ذيب!":"كان "+ROLE[R[x]].n+"… مو ذيب"}</div></div>
+    <section class="panel"><b>اللي باقين (${alive(st).length})</b><div class="chips">${st.ids.map(i=>`<span class="vchip ${alive(st).includes(i)?"on":"dead"}">${me(i)}</span>`).join("")}</div></section>
+    <div class="foot"><button class="big" id="tonight">ننام</button></div>`;
+  }
+
+  if(st.phase==="over"){
+    const w=st.winner,won=st.ids.filter(i=>(R[i]==="wolf")===(w==="wolves"));
+    const ids=[...new Set([...roster(),...Object.keys(st.scores||{})])].sort((a,b)=>((st.scores||{})[b]||0)-((st.scores||{})[a]||0));
+    return top+`<div class="banner"><p>انتهت اللعبة</p>${st.endBy==="elim"&&st.elim?`<p>طردتوا ${me(st.elim)}، وكان ${ROLE[R[st.elim]].n}</p>`:st.endBy==="dawn"&&st.news&&st.news.victim&&!st.news.saved?`<p>آخر ليلة الذيابة أكلوا ${me(st.news.victim)}</p>`:""}<div class="news">${w==="wolves"?"فازوا الذيابة!":"فاز أهل المخيم!"}</div><p>${won.map(i=>esc(nm(i))).join("، ")}</p></div>
+    <section class="panel"><b>الأدوار</b><ul class="plist rolelist">${st.ids.map(i=>`<li><span>${me(i)}</span><em>${ROLE[R[i]].n}</em></li>`).join("")}</ul></section>
+    <section class="panel"><b>النقاط</b><ol class="score">${ids.map((id,j)=>`<li class="${j===0&&(st.scores||{})[id]?"first":""}"><span class="n">${j+1}</span><b>${me(id)}</b><span></span><span class="n">${(st.scores||{})[id]||0}</span></li>`).join("")}</ol></section>
+    <div class="foot"><button class="big" id="again">لعبة جديدة</button></div>`;
+  }
+  return top;
+}
+};
+
+function render(){
+  if(S.screen==="live"&&!G)S.screen="conn";
+  if(["conn","fail","live"].includes(S.screen)&&!S.code)S.screen="home";
+  if(S.screen!=="live")document.documentElement.classList.remove("night");
+  app.innerHTML=(V[S.screen]||V.home)();
+}
+
+/* ---------- actions ---------- */
+function startNet(c){S.code=c;S.view=null;S.flip=false;S.peek=false;go("conn");connect()}
+app.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(e.target.id==="join"){const c=toEn($("jcode").value);if(c.length!==6){msg="الكود ٦ أرقام، تأكد منه";render();return}startNet(c)}
+  if(e.target.id==="nameform"){const v=$("myname").value.trim().slice(0,20);if(!v)return;S.myName=v;S.view=null;save();pub({t:"hi",id:S.myId,name:v});pend=false;document.activeElement.blur();render()}
+});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button,#card");if(!b)return;const ds=b.dataset,st=G&&G.st;
+  if(ds.open){openSheet(ds.open);return}
+  if(b.id==="create")startNet(String(100000+Math.floor(Math.random()*900000)));
+  else if(b.id==="retry"){go("conn");connect()}
+  else if(b.id==="leave"){disconnect();G=null;S.code=null;go("home")}
+  else if(b.id==="editname"){S.view="lobby";render()}
+  else if(b.id==="resume"){S.view=null;render()}
+  else if(ds.kick){if(ds.sure)pub({t:"kick",id:ds.kick});else{ds.sure=1;b.textContent="متأكد؟"}}
+  else if(b.id==="restart"&&!ds.sure){ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}
+  else if(b.id==="zero"){if(ds.sure)setSt({scores:{}});else{ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}}
+  else if(b.id==="start"||b.id==="again"||b.id==="restart"){S.view=null;S.flip=false;setSt({g:((st&&st.g)||0)+1,ids:roster(),phase:"roles",night:0,dead:[],vn:0,fv:-1,news:null,elim:null,winner:null,scores:(st&&st.scores)||{}})}
+  else if(b.id==="card"){if(S.peek)return;S.flip=!S.flip;try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}render()}
+  else if(b.id==="peek"){S.peek=true;render()}
+  else if(b.id==="unpeek"){S.peek=false;render()}
+  else if(b.id==="tonight"){setSt({phase:"night",night:(st.night||0)+1})}
+  else if(ds.act){pub({t:"act",k:nightKey(st),id:S.myId,to:ds.act})}
+  else if(b.id==="forcedawn"){if(ds.sure)dawn();else{ds.sure=1;b.textContent="متأكد؟ اضغط مرة ثانية"}}
+  else if(b.id==="dawn")dawn();
+  else if(b.id==="tovote"){setSt({phase:"vote",vn:(st.vn||0)+1,fv:-1})}
+  else if(b.id==="backday"){setSt({phase:"day"})}
+  else if(ds.lv){pub({t:"vote",k:voteKey(st),id:S.myId,to:ds.lv})}
+  else if(b.id==="forcevote"){if(ds.sure)setSt({fv:st.vn||0});else{ds.sure=1;b.textContent="متأكد؟"}}
+  else if(b.id==="revote"){setSt({phase:"vote",vn:(st.vn||0)+1,fv:-1})}
+  else if(ds.elim){
+    const R=rolesOf(st),dead=[...(st.dead||[]),ds.elim],s2=Object.assign({},st,{dead}),w=winner(s2,R);
+    setSt(w?Object.assign({dead,elim:ds.elim,endBy:"elim"},finish(s2,R,w)):{phase:"elim",dead,elim:ds.elim});
+  }
+});
+/* night resolves: wolves' most-picked target, unless the guard chose the same person */
+function dawn(){
+  const st=G.st,R=rolesOf(st),al=alive(st),acts=pick(G.acts[nightKey(st)],st,(v,t)=>al.includes(t));
+  const wolves=al.filter(i=>R[i]==="wolf"),tally={};
+  wolves.forEach(w=>{const t=acts[w];if(t&&R[t]!=="wolf")tally[t]=(tally[t]||0)+1});
+  let victim=null,best=0;st.ids.forEach(i=>{if((tally[i]||0)>best){best=tally[i];victim=i}});
+  const guard=al.find(i=>R[i]==="guard"),tracker=al.find(i=>R[i]==="tracker");
+  const saved=!!(victim&&guard&&acts[guard]===victim);
+  let scores=Object.assign({},st.scores||{});
+  if(saved)scores=addPts(scores,[guard],1);
+  if(tracker&&acts[tracker]&&R[acts[tracker]]==="wolf")scores=addPts(scores,[tracker],1);
+  const dead=victim&&!saved?[...(st.dead||[]),victim]:(st.dead||[]);
+  const s2=Object.assign({},st,{dead}),w=winner(s2,R);
+  const base={dead,news:{victim,saved},scores,endBy:"dawn"};
+  setSt(w?Object.assign(base,finish(s2,R,w,scores)):Object.assign(base,{phase:"day"}));
+}
+app.addEventListener("keydown",e=>{if(e.target.id==="card"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click()}});
+app.addEventListener("focusout",e=>{if(e.target.id==="myname"&&pend){pend=false;setTimeout(()=>{if(S.screen==="live"&&document.activeElement?.id!=="myname")render()},150)}});
+
+/* menu sheet */
+const sheet=$("sheet");
+const showTab=t=>{sheet.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));["how","roles","pts"].forEach(k=>$("tab-"+k).hidden=k!==t);sheet.querySelector(".sheetp").scrollTop=0};
+const openSheet=t=>{sheet.hidden=false;document.body.style.overflow="hidden";showTab(t||"how")};
+const closeSheet=()=>{sheet.hidden=true;document.body.style.overflow=""};
+$("menuBtn").addEventListener("click",()=>openSheet());
+sheet.addEventListener("click",e=>{const b=e.target.closest("[data-tab],[data-close]");if(!b)return;if(b.dataset.tab)showTab(b.dataset.tab);else closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet()});
+
+/* keep the screen awake while playing */
+let wake=null;
+const keepAwake=()=>{try{if(!wake&&navigator.wakeLock&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(l=>{wake=l;l.addEventListener("release",()=>{wake=null})}).catch(()=>{})}catch(e){}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.screen==="live")keepAwake()});
+document.addEventListener("click",keepAwake,true);
+
+if(S.code&&["conn","live"].includes(S.screen)){S.screen="conn";render();connect()}else{if(S.screen!=="home")S.screen="home";render()}
+}
+</script>
+</body>
+</html>

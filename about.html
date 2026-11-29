@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9e2219">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e2219'/%3E%3Crect x='12' y='26' width='40' height='30' rx='4' fill='%23fff7ea'/%3E%3Crect x='28' y='26' width='8' height='30' fill='%23f5b301'/%3E%3C/svg%3E">
+<title>عن الهدية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.ticket{background:var(--card);color:var(--cink);border-radius:20px;overflow:hidden;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+.ticket .head{background:#16100c;color:var(--card);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ticket .head b{font:700 18px "Reem Kufi",sans-serif;color:var(--sun)}
+.ticket .body{padding:18px;display:flex;flex-direction:column;gap:14px}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.route .city{font:700 clamp(26px,8vw,36px)/1.1 "Reem Kufi",sans-serif;color:#9e2219}
+.route small{display:block;color:#6b4a3f;font-size:13px}
+.route svg{width:56px;height:24px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.fields div{border-top:2px dashed #e0c9b5;padding-top:8px}
+.fields small{display:block;color:#6b4a3f;font-size:13px}
+.fields b{font-size:18px}
+.perf{height:22px;background:radial-gradient(circle at 0 50%,var(--bg) 11px,transparent 12px) left/22px 22px no-repeat,radial-gradient(circle at 100% 50%,var(--bg) 11px,transparent 12px) right/22px 22px no-repeat,linear-gradient(90deg,transparent 18px,#e0c9b5 18px) 0 50%/14px 2px repeat-x}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.names li{background:#f6e2cf;color:#3b211a;border-radius:12px;padding:10px 12px;font-weight:800;display:flex;gap:8px;align-items:center}
+.names li span{font:700 14px "Reem Kufi",sans-serif;color:#9e2219;min-width:22px}
+.letter{font-size:18px;line-height:1.8}
+.letter p+p{margin-top:10px}
+.sign{font:700 22px "Reem Kufi",sans-serif;color:var(--sun);text-align:left}
+</style>
+</head>
+<body>
+<div id="root">
+<div class="sadu"></div>
+<div class="bar"><a class="home" href="./">‹ الألعاب</a><b>هدية</b></div>
+<main id="app"></main>
+</div>
+<script>
+{
+/* ---- fill these in ---- */
+const TRIP={
+  group:"شلّة الرحلة",          // group name
+  from:"",                      // departure city, e.g. "الرياض"
+  to:"",                        // destination, e.g. "العلا"
+  when:"٢٠٢٦",                  // date or month
+  people:[],                    // ["خالد","سارة",...]
+  from_who:"",                  // who the gift is from
+  message:"سوّينا هالألعاب عشان ليالي الرحلة تكون أحلى، وعشان كل ضحكة ومقلب وتصويت ظالم يبقى ذكرى. شكراً إنكم الربع اللي يحلّون أي مشوار."
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const plane=`<svg viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12 H46" stroke="#c9a58f" stroke-width="2" stroke-dasharray="4 4"/><path d="M40 4 L54 12 L40 20 L43 12 Z" fill="#9e2219"/></svg>`;
+document.getElementById("app").innerHTML=`
+<header><h1>هدية لـ ${esc(TRIP.group)}</h1><p class="sub">ألعاب سوّيناها مخصوص لرحلتنا ${esc(TRIP.when)}</p></header>
+<article class="ticket" aria-label="تذكرة الرحلة">
+<div class="head"><b>تذكرة رحلة ${esc(TRIP.when)}</b><span>درجة: الربع</span></div>
+<div class="body">
+${TRIP.from||TRIP.to?`<div class="route"><div><small>من</small><span class="city">${esc(TRIP.from||"—")}</span></div>${plane}<div><small>إلى</small><span class="city">${esc(TRIP.to||"—")}</span></div></div>`:""}
+<div class="fields"><div><small>المجموعة</small><b>${esc(TRIP.group)}</b></div><div><small>الموعد</small><b>${esc(TRIP.when)}</b></div><div><small>عدد الركاب</small><b>${TRIP.people.length?ar(TRIP.people.length):"الكل"}</b></div></div>
+</div>
+${TRIP.people.length?`<div class="perf"></div><div class="body"><b>قائمة الركاب</b><ol class="names">${TRIP.people.map((n,i)=>`<li><span>${ar(i+1)}</span>${esc(n)}</li>`).join("")}</ol></div>`:""}
+</article>
+<section class="panel letter"><p>${esc(TRIP.message)}</p>${TRIP.from_who?`<p class="sign">— ${esc(TRIP.from_who)}</p>`:""}</section>
+<a class="big" href="./" style="display:grid;place-items:center;text-decoration:none;border-radius:14px">يلا نلعب</a>`;
+}
+</script>
+</body>
+</html>
